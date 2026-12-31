@@ -35,13 +35,26 @@ const save = () => store.set("run:" + test.id, run);
 
 function newRun(mode, ids) {
   run = { mode, order: shuffle(ids || test.questions.map(q => q.id)), opts: {}, ans: {}, shown: {}, pos: 0, sec: 0, finished: false, repeat: !!ids };
-  for (const q of test.questions) {
-    const n = q.type === "match" ? q.pairs.length : (q.items || q.options || []).length;
-    let o = shuffle(range(n));
-    if (q.type === "order") while (o.every((x, i) => x === i)) o = shuffle(o);
-    run.opts[q.id] = o;
-  }
+  for (const q of test.questions) setOpts(q);
   save();
+}
+const size = q => q.type === "match" ? q.pairs.length : (q.items || q.options || []).length;
+const sig = q => { let h = 5381; for (const c of JSON.stringify([q.type, q.options || q.pairs || q.items || 0])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };
+function setOpts(q) {
+  let o = shuffle(range(size(q)));
+  if (q.type === "order") while (o.every((x, i) => x === i)) o = shuffle(o);
+  run.opts[q.id] = o; (run.sig ??= {})[q.id] = sig(q);
+}
+function reconcile() {   // gespeicherten Lauf an einen inzwischen bearbeiteten Test anpassen
+  if (!run) return;
+  const was = run.sig, changed = test.questions.filter(q => was ? was[q.id] !== sig(q) : (run.opts[q.id] || []).length !== size(q) || !run.opts[q.id]);
+  const gone = run.order.some(id => !byId(id));
+  if (run.finished) { if (gone || changed.some(q => run.order.includes(q.id))) { run = null; store.del("run:" + test.id); } return; }
+  if (!was) for (const q of test.questions) if (!changed.includes(q)) (run.sig ??= {})[q.id] = sig(q);
+  for (const q of changed) { delete run.ans[q.id]; delete run.shown[q.id]; setOpts(q); }
+  run.order = run.order.filter(byId); if (!run.repeat) run.order.push(...test.questions.map(q => q.id).filter(id => !run.order.includes(id)));
+  if (!run.order.length) { run = null; store.del("run:" + test.id); return; }
+  run.pos = Math.min(run.pos, run.order.length - 1); save();
 }
 
 /* ---------- Fehlerkartei: falsch beantwortete Fragen aller Tests, mit wachsenden Abständen ---------- */
@@ -54,13 +67,25 @@ function grade(q, v) {
   const all = cards(), k = key(q), c = all[k], ok = correct(q, v);
   if (ok && (!c || c.box >= LEARNED || c.due > day())) return;         // nie falsch gewesen oder heute schon gewertet
   const box = ok ? c.box + 1 : 0;
-  all[k] = { box, due: day(STEPS[box] || 0), at: Date.now(), q: { ...q, id: k } };
+  const last = ok ? { v: c.v, skip: c.skip } : { v: v ?? null, skip: blank(q, v) };   // letzte falsche Antwort für die Übersicht
+  all[k] = { box, due: day(STEPS[box] || 0), at: Date.now(), q: { ...q, id: k }, ...last };
   store.set("cards", all);
 }
-function refreshCards() {   // korrigierte Fragen in die Kartei übernehmen
-  const all = cards(); let n = 0;
-  for (const q of test.questions) if (all[key(q)]) { all[key(q)].q = { ...q, id: key(q) }; n++; }
+function refreshCards(t) {   // korrigierte Fragen in die Kartei übernehmen, gestrichene entfernen
+  const all = cards(), now = new Map(t.questions.map(q => [t.id + "/" + q.id, q])); let n = 0;
+  for (const k of Object.keys(all)) {
+    if (!k.startsWith(t.id + "/")) continue;
+    n++; const q = now.get(k); if (!q) { delete all[k]; continue; }
+    if (sig(q) !== sig(all[k].q)) all[k].v = null;
+    all[k].q = { ...q, id: k };
+  }
   if (n) store.set("cards", all);
+}
+const testOf = k => k.slice(0, k.lastIndexOf("/"));
+const missed = id => Object.entries(cards()).filter(([k, c]) => c.box < LEARNED && (!id || testOf(k) === id));
+async function refreshAll() {
+  const ids = new Set(Object.keys(cards()).map(testOf));
+  await Promise.all(index.filter(t => ids.has(t.id)).map(t => load(t.file).then(refreshCards).catch(() => {})));
 }
 function training() {
   const saved = store.get("trainingTest", null), old = store.get("run:training", null), due = dueCards();
@@ -68,6 +93,37 @@ function training() {
   if (!due.length) { location.hash = ""; return; }
   test = { id: "training", title: "Fehlertraining", questions: due.slice(0, TRAIN).map(([, c]) => c.q) };
   store.set("trainingTest", test); newRun("now"); question(true);
+}
+
+/* ---------- Übersicht: falsche und übersprungene Fragen ---------- */
+let missedKeys = [];
+async function missedView(id) {
+  test = run = null; document.title = "Falsche und übersprungene Fragen";
+  top_.innerHTML = `<button class="link" data-home>Alle Tests</button><h1>Falsche und übersprungene Fragen</h1>`;
+  main.innerHTML = "<p>Fragen werden geladen …</p>"; const here = location.hash;
+  await refreshAll(); if (location.hash !== here) return;
+  const all = cards(), ids = [...new Set([...index.map(t => t.id), ...Object.keys(all).map(testOf)])];
+  const name = i => (index.find(t => t.id === i) || {}).title || "Entfernter Test (" + i + ")";
+  main.innerHTML = `<div class="filter"><label>Test<select id="f-test"><option value="">Alle Tests</option>${ids.map(i => `<option value="${esc(i)}" ${i === id ? "selected" : ""}>${esc(name(i))}</option>`).join("")}</select></label>
+  <label>Anzeigen<select id="f-kind"><option value="open">Falsch und übersprungen</option><option value="wrong">Nur falsch beantwortet</option><option value="skip">Nur übersprungen</option><option value="done">Inzwischen gelernt</option></select></label></div><div id="missed"></div>`;
+  $("#f-test").onchange = e => { history.replaceState(null, "", "#fehler" + (e.target.value ? "/" + e.target.value : "")); missedList(name); };
+  $("#f-kind").onchange = () => missedList(name);
+  missedList(name);
+}
+function given(k, c) {   // Karten aus älteren App-Versionen kennen die gegebene Antwort noch nicht
+  if ("skip" in c && c.skip !== undefined) return [c.v, c.skip];
+  const r = store.get("run:" + testOf(k)), v = r && r.finished ? r.ans[k.slice(k.lastIndexOf("/") + 1)] : undefined;
+  return r && r.finished ? [correct(c.q, v) ? null : v, blank(c.q, v)] : [null, false];
+}
+function missedList(name) {
+  const id = $("#f-test").value, kind = $("#f-kind").value, all = cards();
+  const rows = Object.entries(all).filter(([k]) => !id || testOf(k) === id).map(([k, c]) => { const [v, skip] = given(k, c); return { k, c, v, skip, done: c.box >= LEARNED }; })
+    .filter(x => kind === "done" ? x.done : !x.done && (kind === "open" || (kind === "skip") === x.skip));
+  missedKeys = rows.map(x => x.k);
+  const groups = [...new Set(rows.map(x => testOf(x.k)))];
+  $("#missed").innerHTML = rows.length ? `<p role="status">${rows.length === 1 ? "Eine Frage" : rows.length + " Fragen"}. Tippe auf eine Frage, um Antwort und Erklärung zu sehen.</p><div class="row"><button class="btn main" data-act="trainThese">${rows.length === 1 ? "Diese Frage" : "Diese " + rows.length + " Fragen"} üben</button></div>`
+    + groups.map(g => `${id ? "" : `<h2>${esc(name(g))}</h2>`}${rows.filter(x => testOf(x.k) === g).map(({ c, v, skip, done }) => `<details><summary><span class="${done ? "fix" : "bad"}">${done ? "Gelernt" : skip ? "Übersprungen" : "Falsch"}:</span> ${esc(c.q.prompt)}</summary>${optHtml(c.q, v, true, range(size(c.q)))}${explainText(c.q)}</details>`).join("")}`).join("")
+    : `<p role="status">${kind === "done" ? "Noch keine Frage gelernt. Dafür musst du sie nach 0, 1, 3, 7 und 21 Tagen richtig beantworten." : "Hier ist nichts offen. Falsche Fragen erscheinen sofort, übersprungene nach der Auswertung eines Tests."}</p>`;
 }
 
 /* ---------- Ansichten ---------- */
@@ -84,12 +140,13 @@ function home() {
   const list = [...index].sort((a, b) => b.date.localeCompare(a.date));
   const all = Object.values(cards()), openC = all.filter(c => c.box < LEARNED), due = dueCards().length, tr = store.get("run:training"), going = tr && !tr.finished;
   const nextDue = openC.map(c => c.due).sort()[0];
-  main.innerHTML = (all.length ? `<section class="train"><h2>Fehlertraining</h2><p>${openC.length ? `${openC.length === 1 ? "Eine Frage" : openC.length + " Fragen"} in der Kartei, ${due ? due + " heute fällig" : "die nächste ist am " + dateDe(nextDue) + " fällig"}.` : "Alle Fragen aus der Kartei sitzen."} ${all.length - openC.length ? (all.length - openC.length) + " gelernt." : ""}</p>${going || due ? `<button class="btn main" data-act="train">${going ? `Weiter mit Frage ${tr.pos + 1} von ${tr.order.length}` : due === 1 ? "Eine Frage üben" : Math.min(due, TRAIN) + " Fragen üben"}</button>` : ""}</section>` : "") + (list.length ? list.map(t => {
+  main.innerHTML = (all.length ? `<section class="train"><h2>Fehlertraining</h2><p>${openC.length ? `${openC.length === 1 ? "Eine Frage" : openC.length + " Fragen"} in der Kartei, ${due ? due + " heute fällig" : "die nächste ist am " + dateDe(nextDue) + " fällig"}.` : "Alle Fragen aus der Kartei sitzen."} ${all.length - openC.length ? (all.length - openC.length) + " gelernt." : ""}</p><div class="row">${going || due ? `<button class="btn main" data-act="train">${going ? `Weiter mit Frage ${tr.pos + 1} von ${tr.order.length}` : due === 1 ? "Eine Frage üben" : Math.min(due, TRAIN) + " Fragen üben"}</button> ` : ""}<a class="btn" href="#fehler">Fragen ansehen</a></div></section>` : "") + (list.length ? list.map(t => {
     const r = store.get("run:" + t.id), best = hist.filter(h => h.id === t.id && !h.repeat).map(h => h.ok / h.n);
     const st = r && !r.finished ? `Frage ${r.pos + 1} von ${r.order.length}` : best.length ? Math.round(100 * Math.max(...best)) + " %" : "Neu";
-    return `<a class="test" href="#${esc(t.id)}"><b>${esc(t.title)}</b><em>${st}</em><span>${dateDe(t.date)}, ${+t.count} Fragen</span></a>`; }).join("")
-    : "<p>Noch kein Test vorhanden. Öffne die App einmal mit Internetverbindung, dann werden die Tests geladen.</p>") + `<div class="row"><button class="link" data-act="data">Lernstand sichern oder übertragen</button></div>`;
+    return `<a class="test" href="#${esc(t.id)}"><b>${esc(t.title)}</b><em>${st}</em><span>${dateDe(t.date)}, ${+t.count} Fragen</span></a>${miss(t.id)}`; }).join("")
+    : "<p>Noch kein Test vorhanden. Öffne die App einmal mit Internetverbindung, dann werden die Tests geladen.</p>") + `<div class="row"><a class="link" href="#fehler">Falsche und übersprungene Fragen</a><button class="link" data-act="data">Lernstand sichern oder übertragen</button>${embedded ? "" : `<a class="link" href="editor.html">Tests bearbeiten</a>`}</div>`;
 }
+const miss = id => { const n = missed(id).length; return n ? `<a class="link miss" href="#fehler/${esc(id)}">${n === 1 ? "Eine Frage" : n + " Fragen"} falsch oder übersprungen</a>` : ""; };
 
 function start() {
   document.title = test.title;
@@ -100,12 +157,11 @@ function start() {
   <label><input type="radio" name="mode" value="now" ${run && run.mode === "end" ? "" : "checked"}>Nach jeder Frage</label>
   <label><input type="radio" name="mode" value="end" ${run && run.mode === "end" ? "checked" : ""}>Erst in der Auswertung</label></fieldset>
   <div class="row">${going ? `<button class="btn main" data-act="resume">Weiter mit Frage ${run.pos + 1}</button><button class="btn" data-act="new">Neu beginnen</button>` : `<button class="btn main" data-act="new">Test starten</button>`}
-  ${run && run.finished ? `<button class="btn" data-act="result">Letzte Auswertung</button>` : ""}</div>
+  ${run && run.finished ? `<button class="btn" data-act="result">Letzte Auswertung</button>` : ""}</div>${miss(test.id)}<br>
   ${embedded ? "" : `<button class="link" data-act="share">Test weitergeben</button> <span id="msg" role="status"></span>`}`;
 }
 
-function optHtml(q, v, open) {
-  const o = run.opts[q.id];
+function optHtml(q, v, open, o = run.opts[q.id]) {
   if (q.type === "truefalse" || q.type === "single" || q.type === "multi") {
     const tf = q.type === "truefalse", texts = tf ? ["Richtig", "Falsch"] : q.options, right = tf ? [q.answer ? 0 : 1] : q.answer, sel = v || [], multi = q.type === "multi";
     return `<fieldset class="${multi ? "multi" : ""}" role="${multi ? "group" : "radiogroup"}" aria-label="Antworten">` + (tf ? [0, 1] : o).map((x, i) => {
@@ -125,6 +181,7 @@ function optHtml(q, v, open) {
   return `<fieldset class="field"><input id="inp" aria-label="Deine Antwort" inputmode="${num ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(v ?? "")}">${num ? `<span>${esc(q.unit || "")}</span>` : ""}</fieldset>`;
 }
 const explain = (q, ok) => `<div class="expl" role="status"><p><strong>${ok ? "Richtig" : "Falsch"}</strong></p><p>${esc(q.explanation)}</p><p><small>Quelle: <a href="${href(q.source.url)}" target="_blank" rel="noopener">${esc(q.source.title)}</a></small></p></div>`;
+const explainText = q => `<div class="expl"><p>${esc(q.explanation)}</p><p><small>Quelle: <a href="${href(q.source.url)}" target="_blank" rel="noopener">${esc(q.source.title)}</a></small></p></div>`;
 const flagged = q => store.get("flags", []).includes(key(q));
 
 function question(focus) {
@@ -163,18 +220,23 @@ function result() {
   const areas = [...new Set(test.questions.map(q => q.area))].map(a => { const all = qs.filter(q => q.area === a); return [a, all.filter(q => ok.includes(q)).length, all.length]; }).filter(a => a[2]).sort((a, b) => a[1] / a[2] - b[1] / b[2]);
   top_.innerHTML = `<button class="link" data-home>Alle Tests</button><h1>${ok.length} von ${qs.length} richtig</h1><p>Bearbeitungszeit: ${Math.max(1, Math.round(run.sec / 60))} min. Tippe auf eine Nummer, um die Frage nachzulesen.</p>${sheet(true)}`;
   const flags = store.get("flags", []).filter(f => qs.some(q => key(q) === f));
-  main.innerHTML = `<div class="row">${wrong.length ? `<button class="btn main" data-act="repeat">${wrong.length === 1 ? "Falsche Frage" : wrong.length + " falsche Fragen"} wiederholen</button>` : ""}${isTr() ? "" : `<button class="btn" data-act="new">Ganzen Test neu starten</button>`}${embedded || isTr() ? "" : `<button class="btn" data-act="share">Ergebnis teilen</button>`}</div><span id="msg" role="status"></span>${wrong.length ? `<p>Falsch beantwortete Fragen liegen jetzt in der Fehlerkartei. Du findest sie auf der Startseite unter „Fehlertraining“.</p>` : ""}
+  main.innerHTML = `<div class="row">${wrong.length ? `<button class="btn main" data-act="repeat">${wrong.length === 1 ? "Falsche Frage" : wrong.length + " falsche Fragen"} wiederholen</button>` : ""}${isTr() ? "" : `<button class="btn" data-act="new">Ganzen Test neu starten</button>`}</div>${wrong.length ? `<p>Falsche und übersprungene Fragen liegen jetzt in der Fehlerkartei. <a href="#fehler${isTr() ? "" : "/" + esc(test.id)}">Fragen ansehen</a></p>` : ""}
+  ${isTr() || run.repeat ? `<span id="msg" role="status"></span>` : `<h2>Ergebnis posten</h2><textarea id="post" rows="6" aria-label="Text für den Beitrag">${esc(postText(ok.length, qs.length))}</textarea>
+  <div class="row">${embedded ? "" : `${navigator.share ? `<button class="btn main" data-act="postShare">Teilen</button>` : ""}<button class="btn" data-act="postLinkedin">LinkedIn</button><button class="btn" data-act="postWhatsapp">WhatsApp</button><button class="btn" data-act="postMail">E-Mail</button>`}<button class="btn" data-act="postCopy">Text kopieren</button></div><p id="msg" role="status"></p>`}
   <h2>Ergebnis nach Themen, schwächste zuerst</h2>${areas.map(([a, r, n]) => `<div class="area"><span>${esc(a)}</span><b>${r} von ${n}</b><div><i style="width:${100 * r / n}%"></i></div></div>`).join("")}
   ${flags.length ? `<h2>Gemeldete Fragen</h2><p>${flags.map(f => esc(f.split("/")[1])).join(", ")} <button class="link" data-act="copyflags">Liste kopieren</button></p>` : ""}
-  <h2>Alle Fragen</h2>${qs.map((q, i) => `<details id="d${i}"><summary><span class="${ok.includes(q) ? "fix" : "bad"}">${ok.includes(q) ? "Richtig" : "Falsch"}:</span> ${i + 1}. ${esc(q.prompt)}</summary>${optHtml(q, run.ans[q.id], true)}<div class="expl"><p>${esc(q.explanation)}</p><p><small>Quelle: <a href="${href(q.source.url)}" target="_blank" rel="noopener">${esc(q.source.title)}</a></small></p></div></details>`).join("")}`;
+  <h2>Alle Fragen</h2>${qs.map((q, i) => `<details id="d${i}"><summary><span class="${ok.includes(q) ? "fix" : "bad"}">${ok.includes(q) ? "Richtig" : "Falsch"}:</span> ${i + 1}. ${esc(q.prompt)}</summary>${optHtml(q, run.ans[q.id], true)}${explainText(q)}</details>`).join("")}`;
   scrollTo(0, 0);
 }
 
+/* ---------- Ergebnis posten ---------- */
+const testUrl = () => location.href.split("#")[0] + "#" + test.id;
+const postText = (ok, n) => `Ich habe ${ok} von ${n} Fragen richtig beantwortet: „${test.title}“. Schaffst du mehr?` + (embedded ? "" : "\n" + testUrl());
+const post = () => $("#post").value.trim(), openTab = u => window.open(u, "_blank", "noopener");
 const say = t => { const m = $("#msg"); if (m) m.textContent = t; };
 const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); say(ok); } catch { say(t); } };
 async function share() {
-  const url = location.href.split("#")[0] + "#" + test.id;
-  const t = run && run.finished ? `Ich habe ${run.order.filter(id => correct(byId(id), run.ans[id])).length} von ${run.order.length} Fragen richtig: ${test.title}. Und du?` : `Test: ${test.title}`;
+  const url = testUrl(), t = `Test: ${test.title}`;
   if (navigator.share) { try { await navigator.share({ title: test.title, text: t, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
   copy(t + " " + url, "Link kopiert.");
 }
@@ -222,6 +284,15 @@ const acts = {
   flag() { const k = key(byId(run.order[run.pos])), f = store.get("flags", []); store.set("flags", f.includes(k) ? f.filter(x => x !== k) : [...f, k]); question(); },
   train() { location.hash = "training"; }, data() { location.hash = "lernstand"; }, backup, copyback() { copy(snapshot(), "Sicherung kopiert."); },
   paste() { say(restore($("#paste").value)); },
+  trainThese() {
+    const all = cards(), qs = missedKeys.filter(k => all[k]).map(k => all[k].q); if (!qs.length) return;
+    test = { id: "training", title: "Fehlertraining", questions: qs }; store.set("trainingTest", test); newRun("now"); location.hash = "training";
+  },
+  async postShare() { try { await navigator.share({ text: post() }); } catch (e) { if (e.name !== "AbortError") copy(post(), "Text kopiert."); } },
+  postLinkedin() { copy(post(), "Text kopiert. Füge ihn in LinkedIn in deinen Beitrag ein."); openTab("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(testUrl())); },
+  postWhatsapp() { openTab("https://wa.me/?text=" + encodeURIComponent(post())); },
+  postMail() { location.href = "mailto:?subject=" + encodeURIComponent("Quiz: " + test.title) + "&body=" + encodeURIComponent(post()); },
+  postCopy() { copy(post(), "Text kopiert."); },
   copyflags() { copy("Fehlerhafte Fragen: " + store.get("flags", []).join(", "), "Liste kopiert."); }
 };
 document.addEventListener("click", e => {
@@ -251,9 +322,10 @@ async function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id) { home(); return; }
   if (id === "training") return training();
+  if (id === "fehler" || id.startsWith("fehler/")) { scrollTo(0, 0); return missedView(id.slice(7)); }
   if (id === "lernstand") { dataView(); scrollTo(0, 0); return; }
   const t = index.find(x => x.id === id);
-  try { test = await load(t ? t.file : id.replace(/[^\w-]/g, "") + ".json"); run = store.get("run:" + test.id, null); refreshCards(); start(); scrollTo(0, 0); }
+  try { test = await load(t ? t.file : id.replace(/[^\w-]/g, "") + ".json"); run = store.get("run:" + test.id, null); reconcile(); refreshCards(test); start(); scrollTo(0, 0); }
   catch { test = run = null; top_.innerHTML = `<button class="link" data-home>Alle Tests</button><h1>Test nicht verfügbar</h1>`; main.innerHTML = "<p>Dieser Test ist auf dem Gerät nicht gespeichert. Stelle eine Internetverbindung her und lade die Seite neu.</p>"; }
 }
 (async () => {

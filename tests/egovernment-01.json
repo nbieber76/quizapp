@@ -1,0 +1,994 @@
+{
+ "schema": 1,
+ "id": "egovernment-01",
+ "title": "eGovernment in Deutschland",
+ "topic": "eGovernment",
+ "date": "2026-12-31",
+ "language": "de",
+ "asOf": "31.12.2026",
+ "questions": [
+  {
+   "id": "q01",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 1,
+   "prompt": "Wozu verpflichtet das Onlinezugangsgesetz Bund und Länder im Kern?",
+   "options": [
+    "Verwaltungsleistungen auch elektronisch über Verwaltungsportale anzubieten",
+    "Sämtliche Behördenakten in einer gemeinsamen Datenbank zu speichern",
+    "Papieranträge für alle Bürger ab einem festen Stichtag abzuschaffen",
+    "Jeder Gemeinde ein eigenes Rechenzentrum zur Verfügung zu stellen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "„Auch“ ist wichtig: Für Bürger bleibt der analoge Weg grundsätzlich offen.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q02",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Welche Grundgesetznorm weist dem Bund die Regelung des übergreifenden elektronischen Zugangs zu Verwaltungsleistungen zu?",
+   "options": [
+    "Art. 91c Abs. 5",
+    "Art. 91a Abs. 1",
+    "Art. 87 Abs. 3",
+    "Art. 28 Abs. 2"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Nötig ist ein Bundesgesetz mit Zustimmung des Bundesrates. Auf dieser Grundlage steht das OZG.",
+   "source": {
+    "title": "Artikel 91c Grundgesetz",
+    "url": "https://www.gesetze-im-internet.de/gg/art_91c.html"
+   }
+  },
+  {
+   "id": "q03",
+   "type": "match",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Ordne den Vorschriften ihren Regelungsgegenstand zu.",
+   "pairs": [
+    [
+     "§ 35a VwVfG",
+     "Vollständig automatisierter Verwaltungsakt"
+    ],
+    [
+     "§ 3a VwVfG",
+     "Elektronische Kommunikation und Ersatz der Schriftform"
+    ],
+    [
+     "§ 12a EGovG",
+     "Offene Daten der Bundesverwaltung"
+    ],
+    [
+     "Art. 91c GG",
+     "Zusammenarbeit von Bund und Ländern in der IT"
+    ]
+   ],
+   "explanation": "Die Vorschriften greifen ineinander: Das OZG regelt den Zugang, VwVfG und EGovG das Verfahren dahinter.",
+   "source": {
+    "title": "§ 35a Verwaltungsverfahrensgesetz",
+    "url": "https://www.gesetze-im-internet.de/vwvfg/__35a.html"
+   }
+  },
+  {
+   "id": "q04",
+   "type": "multi",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Unter welchen Voraussetzungen darf ein Verwaltungsakt nach § 35a VwVfG vollständig automatisiert ergehen?",
+   "options": [
+    "Eine Rechtsvorschrift lässt es zu",
+    "Es besteht kein Ermessen",
+    "Es besteht kein Beurteilungsspielraum",
+    "Der Antragsteller stimmt schriftlich zu",
+    "Der IT-Planungsrat gibt das Verfahren frei"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Alle drei Bedingungen müssen zusammen erfüllt sein.",
+   "source": {
+    "title": "§ 35a Verwaltungsverfahrensgesetz",
+    "url": "https://www.gesetze-im-internet.de/vwvfg/__35a.html"
+   }
+  },
+  {
+   "id": "q05",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 3,
+   "prompt": "Was bewirkt § 9a OZG bei einem Online-Formular, wenn sich die Person über das Nutzerkonto ausgewiesen hat?",
+   "options": [
+    "Die Abgabe ersetzt die Schriftform",
+    "Die Abgabe gilt erst nach einem Ausdruck",
+    "Die Behörde muss den Antrag genehmigen",
+    "Die Person muss zusätzlich per Post unterschreiben"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Eine gesonderte Unterschrift ist dann nicht nötig. Behörden können ihre Schriftform durch ein qualifiziertes elektronisches Siegel ersetzen.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q06",
+   "type": "truefalse",
+   "area": "Rechtsrahmen",
+   "level": 3,
+   "prompt": "Der Rechtsanspruch auf elektronischen Zugang nach § 1a OZG umfasst auch Schadensersatz, wenn eine Leistung nicht online angeboten wird.",
+   "answer": false,
+   "explanation": "Der Anspruch bezieht sich auf Leistungen des Bundes und entsteht erst nach Ablauf einer Frist. Schadensersatz schließt das Gesetz ausdrücklich aus.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q07",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 3,
+   "prompt": "Für wen gilt der Rechtsanspruch auf elektronischen Zugang nach § 1a Abs. 2 OZG?",
+   "options": [
+    "Für Verwaltungsleistungen des Bundes",
+    "Nur für Leistungen der Gemeinden",
+    "Für alle Leistungen aller Ebenen",
+    "Nur für Leistungen an Unternehmen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Für Länder und Kommunen schafft das OZG keinen vergleichbaren einklagbaren Anspruch.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q08",
+   "type": "number",
+   "area": "Rechtsrahmen",
+   "level": 3,
+   "prompt": "Am wievielten Tag nach der Bereitstellung im Postfach des Nutzerkontos gilt ein Verwaltungsakt nach § 9 OZG als bekannt gegeben?",
+   "answer": 4,
+   "unit": ". Tag",
+   "tolerance": 0,
+   "explanation": "Ab der Bekanntgabe laufen Fristen, etwa für einen Widerspruch.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q09",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Wie häufig muss das OZG von einer unabhängigen wissenschaftlichen Einrichtung evaluiert werden?",
+   "options": [
+    "Alle drei Jahre",
+    "Jedes Jahr",
+    "Alle fünf Jahre",
+    "Einmal je Wahlperiode"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Zusätzlich beobachten Bund und Länder die Umsetzung laufend. Die Berichte werden veröffentlicht.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q10",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Welche Vorgabe macht § 4 OZG zu Open-Source-Software bei IT-Komponenten?",
+   "options": [
+    "Sie soll vorrangig eingesetzt werden",
+    "Sie darf nur in Kommunen eingesetzt werden",
+    "Sie ist ohne jede Ausnahme vorgeschrieben",
+    "Sie ist nur nach Prüfung durch das BSI erlaubt"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Es ist eine Soll-Vorschrift. Auch § 16a EGovG gibt Open Source bei Neubeschaffungen des Bundes den Vorrang.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q11",
+   "type": "truefalse",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Bundesbehörden müssen offene Daten nach § 12a EGovG nur herausgeben, wenn Interessierte ihr Anliegen begründen.",
+   "answer": false,
+   "explanation": "Der Abruf ist entgeltfrei, ohne Registrierung und ohne Begründung. Ausgenommen sind unter anderem personenbezogene Daten.",
+   "source": {
+    "title": "E-Government-Gesetz des Bundes (EGovG)",
+    "url": "https://www.gesetze-im-internet.de/egovg/BJNR274910013.html"
+   }
+  },
+  {
+   "id": "q12",
+   "type": "text",
+   "area": "Rechtsrahmen",
+   "level": 2,
+   "prompt": "Wie heißt das Datenportal, in dem die Metadaten offener Verwaltungsdaten erscheinen?",
+   "accept": [
+    "GovData",
+    "Gov Data",
+    "GovData.de"
+   ],
+   "explanation": "§ 12a EGovG sieht vor, dass die Metadaten dort eingestellt werden.",
+   "source": {
+    "title": "E-Government-Gesetz des Bundes (EGovG)",
+    "url": "https://www.gesetze-im-internet.de/egovg/BJNR274910013.html"
+   }
+  },
+  {
+   "id": "q13",
+   "type": "single",
+   "area": "Rechtsrahmen",
+   "level": 1,
+   "prompt": "Was verlangt § 9 EGovG, bevor eine Bundesbehörde ein IT-System einführt?",
+   "options": [
+    "Abläufe dokumentieren, analysieren und optimieren",
+    "Die Zustimmung aller Länder zum Verfahren einholen",
+    "Das bisherige Papierverfahren zuerst abschaffen",
+    "Ein Gutachten des Bundesrechnungshofs beauftragen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Der schlechte Papierprozess soll nicht einfach digital nachgebaut werden. Abweichungen sind möglich, müssen aber begründet dokumentiert werden.",
+   "source": {
+    "title": "E-Government-Gesetz des Bundes (EGovG)",
+    "url": "https://www.gesetze-im-internet.de/egovg/BJNR274910013.html"
+   }
+  },
+  {
+   "id": "q14",
+   "type": "multi",
+   "area": "Rechtsrahmen",
+   "level": 3,
+   "prompt": "Welche Wege ersetzen nach § 3a VwVfG die Schriftform?",
+   "options": [
+    "Dokument mit qualifizierter elektronischer Signatur",
+    "Behördliches Online-Formular mit elektronischem Identitätsnachweis",
+    "Qualifiziertes elektronisches Siegel der Behörde bei deren Dokumenten",
+    "Einfache E-Mail mit eingescannter Unterschrift",
+    "Nachricht über einen Messenger mit Namensangabe"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Entscheidend ist, dass Identität und Unverfälschtheit gesichert sind. Ein Scan der Unterschrift leistet das nicht.",
+   "source": {
+    "title": "§ 3a Verwaltungsverfahrensgesetz",
+    "url": "https://www.gesetze-im-internet.de/vwvfg/__3a.html"
+   }
+  },
+  {
+   "id": "q15",
+   "type": "number",
+   "area": "Steuerung und Föderalismus",
+   "level": 2,
+   "prompt": "Wie viele stimmberechtigte Mitglieder hat der IT-Planungsrat?",
+   "answer": 17,
+   "unit": "Mitglieder",
+   "tolerance": 0,
+   "explanation": "Es sind ein Mitglied für den Bund und je eines für die 16 Länder.",
+   "source": {
+    "title": "IT-Planungsrat: Zusammensetzung",
+    "url": "https://www.it-planungsrat.de/der-it-planungsrat/zusammensetzung"
+   }
+  },
+  {
+   "id": "q16",
+   "type": "single",
+   "area": "Steuerung und Föderalismus",
+   "level": 2,
+   "prompt": "Wie wechselt der Vorsitz im IT-Planungsrat?",
+   "options": [
+    "Jährlich zwischen Bund und Ländern",
+    "Alle fünf Jahre durch Wahl im Bundestag",
+    "Der Bund hat ihn dauerhaft inne",
+    "Monatlich in alphabetischer Folge"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Unter den Ländern geht es alphabetisch weiter. 2026 lag der Vorsitz beim Bund.",
+   "source": {
+    "title": "IT-Planungsrat: Zusammensetzung",
+    "url": "https://www.it-planungsrat.de/der-it-planungsrat/zusammensetzung"
+   }
+  },
+  {
+   "id": "q17",
+   "type": "multi",
+   "area": "Steuerung und Föderalismus",
+   "level": 2,
+   "prompt": "Wer kann im IT-Planungsrat nur beratend teilnehmen, also ohne Stimmrecht?",
+   "options": [
+    "Vertreter der Gemeinden und Gemeindeverbände",
+    "Bundesbeauftragte für den Datenschutz",
+    "Präsidium der FITKO",
+    "Vertreter der Länder",
+    "IT-Beauftragter der Bundesregierung"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Die Kommunen setzen vieles um, haben im Gremium aber keine Stimme.",
+   "source": {
+    "title": "IT-Planungsrat: Zusammensetzung",
+    "url": "https://www.it-planungsrat.de/der-it-planungsrat/zusammensetzung"
+   }
+  },
+  {
+   "id": "q18",
+   "type": "single",
+   "area": "Steuerung und Föderalismus",
+   "level": 1,
+   "prompt": "Welche Aufgabe hat die FITKO?",
+   "options": [
+    "Sie unterstützt den IT-Planungsrat und setzt seine Beschlüsse um",
+    "Sie prüft die Haushalte der Länder auf unnötige IT-Ausgaben",
+    "Sie genehmigt Personalausweise mit Online-Funktion",
+    "Sie überwacht den Datenschutz in allen Bundesbehörden"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "FITKO steht für Föderale IT-Kooperation. Sie entwickelt auch die föderale IT-Architektur und steuert Produkte.",
+   "source": {
+    "title": "IT-Planungsrat: Aufgaben",
+    "url": "https://www.it-planungsrat.de/der-it-planungsrat/aufgaben"
+   }
+  },
+  {
+   "id": "q19",
+   "type": "single",
+   "area": "Steuerung und Föderalismus",
+   "level": 2,
+   "prompt": "Welches Ministerium stellt den Vorsitzenden des IT-Planungsrats für 2026?",
+   "options": [
+    "Bundesministerium für Digitales und Staatsmodernisierung",
+    "Bundesministerium des Innern",
+    "Bundesministerium der Finanzen",
+    "Bundesministerium für Wirtschaft und Energie"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Den Vorsitz hatte 2026 Staatssekretär Dr. Markus Richter.",
+   "source": {
+    "title": "IT-Planungsrat: Zusammensetzung",
+    "url": "https://www.it-planungsrat.de/der-it-planungsrat/zusammensetzung"
+   }
+  },
+  {
+   "id": "q20",
+   "type": "match",
+   "area": "Steuerung und Föderalismus",
+   "level": 2,
+   "prompt": "Ordne den Einrichtungen ihre Rolle zu.",
+   "pairs": [
+    [
+     "IT-Planungsrat",
+     "Grundsatzentscheidungen von Bund und Ländern"
+    ],
+    [
+     "FITKO",
+     "Operative Unterstützung und Produktsteuerung"
+    ],
+    [
+     "Bundesverwaltungsamt",
+     "Aufbau und Betrieb von NOOTS"
+    ],
+    [
+     "Bundeszentralamt für Steuern",
+     "Vergabe der Identifikationsnummer"
+    ]
+   ],
+   "explanation": "Beim NOOTS liegt die Gesamtleitung bei der FITKO, der Betrieb beim Bundesverwaltungsamt.",
+   "source": {
+    "title": "eGovernment: NOOTS-Staatsvertrag bundesweit ratifiziert (17.08.2026)",
+    "url": "https://www.egovernment.de/noots-staatsvertrag-bundesweit-vollstaendig-ratifiziert-a-b4f210cc59cfba09e5de8b70b3a58ffb/"
+   }
+  },
+  {
+   "id": "q21",
+   "type": "text",
+   "area": "Einer für Alle",
+   "level": 1,
+   "prompt": "Für welches Prinzip steht die Abkürzung EfA?",
+   "accept": [
+    "Einer für Alle",
+    "Einer-für-Alle"
+   ],
+   "explanation": "Ein Land digitalisiert eine Leistung, andere Länder und Kommunen nutzen sie mit.",
+   "source": {
+    "title": "Haufe: Das „Einer-für-Alle“-Prinzip",
+    "url": "https://www.haufe.de/oeffentlicher-dienst/digitalisierung-transformation/das-einer-fuer-alle-prinzip_524786_661784.html"
+   }
+  },
+  {
+   "id": "q22",
+   "type": "single",
+   "area": "Einer für Alle",
+   "level": 1,
+   "prompt": "Welches Problem soll EfA vermeiden?",
+   "options": [
+    "Viele parallele Insellösungen für dieselbe Leistung",
+    "Zu viele Bewerbungen auf Stellen in der Verwaltung",
+    "Zu lange Wahlperioden in den Kommunalparlamenten",
+    "Fehlende Übersetzungen der Fachgesetze ins Englische"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Betriebs- und Weiterentwicklungskosten teilen sich die angeschlossenen Stellen.",
+   "source": {
+    "title": "Haufe: Das „Einer-für-Alle“-Prinzip",
+    "url": "https://www.haufe.de/oeffentlicher-dienst/digitalisierung-transformation/das-einer-fuer-alle-prinzip_524786_661784.html"
+   }
+  },
+  {
+   "id": "q23",
+   "type": "single",
+   "area": "Einer für Alle",
+   "level": 2,
+   "prompt": "Was ist der FIT-Store?",
+   "options": [
+    "Ein Vertragsmodell, über das Verwaltungen EfA-Dienste mitnutzen",
+    "Ein App-Store, in dem Bürger Behörden-Apps herunterladen",
+    "Ein Onlineshop für Büroausstattung in Bundesbehörden",
+    "Ein Verzeichnis privater IT-Dienstleister mit Preisen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Die FITKO steht als Vertragspartnerin zwischen Bereitsteller und Nachnutzer.",
+   "source": {
+    "title": "FITKO: FAQ zum FIT-Store",
+    "url": "https://www.fitko.de/fileadmin/user_upload/FAQ-FIT-Store.pdf"
+   }
+  },
+  {
+   "id": "q24",
+   "type": "single",
+   "area": "Einer für Alle",
+   "level": 3,
+   "prompt": "Warum können Verwaltungen Leistungen über den FIT-Store ohne Vergabeverfahren austauschen?",
+   "options": [
+    "Bund und alle Länder tragen die FITKO, es besteht ein Inhouse-Verhältnis",
+    "Die Beträge liegen immer unter der Grenze für Direktaufträge",
+    "Das OZG setzt das Vergaberecht für digitale Leistungen außer Kraft",
+    "Die Leistungen sind für alle Beteiligten vollständig kostenlos"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Ohne Inhouse-Verhältnis bleibt nur eine Kooperation, bei der jeder Partner eine eigene Sachleistung einbringt.",
+   "source": {
+    "title": "FITKO: FAQ zum FIT-Store",
+    "url": "https://www.fitko.de/fileadmin/user_upload/FAQ-FIT-Store.pdf"
+   }
+  },
+  {
+   "id": "q25",
+   "type": "truefalse",
+   "area": "Einer für Alle",
+   "level": 2,
+   "prompt": "Private Unternehmen können eigene Online-Dienste direkt im FIT-Store anbieten.",
+   "answer": false,
+   "explanation": "Anbieten dürfen dort nur Bund und Länder. IT-Dienstleister arbeiten im Auftrag des Bereitstellers.",
+   "source": {
+    "title": "FITKO: FAQ zum FIT-Store",
+    "url": "https://www.fitko.de/fileadmin/user_upload/FAQ-FIT-Store.pdf"
+   }
+  },
+  {
+   "id": "q26",
+   "type": "order",
+   "area": "Einer für Alle",
+   "level": 3,
+   "prompt": "In welcher Reihenfolge läuft eine Nachnutzung über den FIT-Store ab?",
+   "items": [
+    "Nachnutzer bekundet unverbindlich Interesse",
+    "Bereitsteller klärt und dokumentiert die Konditionen",
+    "FITKO macht ein verbindliches Angebot",
+    "Nachnutzer bestätigt, der Vertrag kommt zustande",
+    "Technische Anbindung"
+   ],
+   "explanation": "Der digitale Vertrag gilt ohne Unterschrift. Die Anbindung klären Bereitsteller und Nachnutzer direkt.",
+   "source": {
+    "title": "FITKO: FAQ zum FIT-Store",
+    "url": "https://www.fitko.de/fileadmin/user_upload/FAQ-FIT-Store.pdf"
+   }
+  },
+  {
+   "id": "q27",
+   "type": "single",
+   "area": "Register und Once-Only",
+   "level": 1,
+   "prompt": "Was besagt das Once-Only-Prinzip?",
+   "options": [
+    "Bürger und Unternehmen müssen Nachweise nur einmal vorlegen",
+    "Ein Antrag darf nur ein einziges Mal gestellt werden",
+    "Jede Behörde darf nur ein einziges IT-System betreiben",
+    "Jeder Bescheid wird nur einmal elektronisch zugestellt"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Danach rufen Behörden die Nachweise direkt aus den Registern ab.",
+   "source": {
+    "title": "IT-Planungsrat: Registermodernisierung",
+    "url": "https://www.it-planungsrat.de/projekte/registermodernisierung"
+   }
+  },
+  {
+   "id": "q28",
+   "type": "single",
+   "area": "Register und Once-Only",
+   "level": 2,
+   "prompt": "Wofür steht die Abkürzung NOOTS?",
+   "options": [
+    "Nationales Once-Only-Technical-System",
+    "Neues Online-Organisations- und Terminsystem",
+    "Nationales Open-Source-Test-System",
+    "Netz öffentlicher Onlinedienste und technischer Standards"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "NOOTS verbindet Behörden mit Registern und ist an das europäische Gegenstück EU-OOTS angebunden.",
+   "source": {
+    "title": "IT-Planungsrat: Registermodernisierung",
+    "url": "https://www.it-planungsrat.de/projekte/registermodernisierung"
+   }
+  },
+  {
+   "id": "q29",
+   "type": "single",
+   "area": "Register und Once-Only",
+   "level": 2,
+   "prompt": "Seit wann ist der NOOTS-Staatsvertrag in Kraft?",
+   "options": [
+    "1. Februar 2026",
+    "1. Januar 2025",
+    "1. Oktober 2026",
+    "1. Januar 2027"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Zunächst hatten der Bund und elf Länder ratifiziert. Inzwischen gilt der Vertrag bundesweit.",
+   "source": {
+    "title": "eGovernment: NOOTS-Staatsvertrag bundesweit ratifiziert (17.08.2026)",
+    "url": "https://www.egovernment.de/noots-staatsvertrag-bundesweit-vollstaendig-ratifiziert-a-b4f210cc59cfba09e5de8b70b3a58ffb/"
+   }
+  },
+  {
+   "id": "q30",
+   "type": "single",
+   "area": "Register und Once-Only",
+   "level": 3,
+   "prompt": "Mit welchem Anwendungsfall ging NOOTS im Januar 2026 zuerst in den Livebetrieb?",
+   "options": [
+    "Bewohnerparkausweis in Baden-Württemberg",
+    "Elterngeld in Bayern",
+    "Wohngeld in Schleswig-Holstein",
+    "Baugenehmigung in Hamburg"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Die Daten kamen aus dem Fahrzeugregister des Kraftfahrt-Bundesamts. Im Mai 2026 folgte die Gewerbeanmeldung in Nordrhein-Westfalen.",
+   "source": {
+    "title": "eGovernment: NOOTS-Staatsvertrag bundesweit ratifiziert (17.08.2026)",
+    "url": "https://www.egovernment.de/noots-staatsvertrag-bundesweit-vollstaendig-ratifiziert-a-b4f210cc59cfba09e5de8b70b3a58ffb/"
+   }
+  },
+  {
+   "id": "q31",
+   "type": "single",
+   "area": "Register und Once-Only",
+   "level": 2,
+   "prompt": "Welche Nummer dient nach dem Identifikationsnummerngesetz als registerübergreifendes Ordnungsmerkmal?",
+   "options": [
+    "Die steuerliche Identifikationsnummer",
+    "Die Nummer des Personalausweises",
+    "Die Rentenversicherungsnummer",
+    "Eine neu vergebene Bürgernummer"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Grundlage ist § 139b der Abgabenordnung. So lassen sich Datensätze eindeutig einer Person zuordnen.",
+   "source": {
+    "title": "Identifikationsnummerngesetz (IDNrG)",
+    "url": "https://www.gesetze-im-internet.de/idnrg/BJNR059110021.html"
+   }
+  },
+  {
+   "id": "q32",
+   "type": "single",
+   "area": "Register und Once-Only",
+   "level": 2,
+   "prompt": "Was zeigt das Datenschutzcockpit?",
+   "options": [
+    "Welche Daten Behörden unter Nutzung der Identifikationsnummer ausgetauscht haben",
+    "Welche Sicherheitslücken es in den IT-Systemen der Bundesbehörden gibt",
+    "Welche privaten Unternehmen Daten bei Auskunfteien abgefragt haben",
+    "Welche Beschäftigten einer Behörde ihre Datenschutzschulung abgeschlossen haben"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Es macht Datenübermittlungen für die betroffene Person nachvollziehbar.",
+   "source": {
+    "title": "Identifikationsnummerngesetz (IDNrG)",
+    "url": "https://www.gesetze-im-internet.de/idnrg/BJNR059110021.html"
+   }
+  },
+  {
+   "id": "q33",
+   "type": "truefalse",
+   "area": "Register und Once-Only",
+   "level": 3,
+   "prompt": "Vermittlungsstellen nach dem Identifikationsnummerngesetz dürfen die Inhalte der übermittelten Daten einsehen.",
+   "answer": false,
+   "explanation": "Sie prüfen nur abstrakt, ob die Übermittlung zulässig ist. Die Inhalte sind verschlüsselt.",
+   "source": {
+    "title": "Identifikationsnummerngesetz (IDNrG)",
+    "url": "https://www.gesetze-im-internet.de/idnrg/BJNR059110021.html"
+   }
+  },
+  {
+   "id": "q34",
+   "type": "number",
+   "area": "Register und Once-Only",
+   "level": 3,
+   "prompt": "Wie viele Jahre werden Protokolle über Datenübermittlungen nach dem Identifikationsnummerngesetz im Regelfall aufbewahrt?",
+   "answer": 2,
+   "unit": "Jahre",
+   "tolerance": 0,
+   "explanation": "Danach sind sie zu löschen. Genutzt werden dürfen sie nur für Datenschutzprüfungen und die Rechte Betroffener.",
+   "source": {
+    "title": "Identifikationsnummerngesetz (IDNrG)",
+    "url": "https://www.gesetze-im-internet.de/idnrg/BJNR059110021.html"
+   }
+  },
+  {
+   "id": "q35",
+   "type": "truefalse",
+   "area": "Register und Once-Only",
+   "level": 3,
+   "prompt": "Ruft eine Behörde einen Nachweis nach § 5 EGovG automatisiert ab, darf der Antragsteller ihn vorher ansehen und über die Verwendung entscheiden.",
+   "answer": true,
+   "explanation": "Der Antragsteller kann auch wählen, den Nachweis selbst einzureichen.",
+   "source": {
+    "title": "E-Government-Gesetz des Bundes (EGovG)",
+    "url": "https://www.gesetze-im-internet.de/egovg/BJNR274910013.html"
+   }
+  },
+  {
+   "id": "q36",
+   "type": "truefalse",
+   "area": "Digitale Identität",
+   "level": 1,
+   "prompt": "Die Nutzung des zentralen Bürgerkontos ist für Bürger freiwillig.",
+   "answer": true,
+   "explanation": "So steht es in § 3 OZG. Für Organisationen gibt es ein eigenes einheitliches Konto.",
+   "source": {
+    "title": "Onlinezugangsgesetz (OZG)",
+    "url": "https://www.gesetze-im-internet.de/ozg/BJNR313800017.html"
+   }
+  },
+  {
+   "id": "q37",
+   "type": "match",
+   "area": "Digitale Identität",
+   "level": 2,
+   "prompt": "Ordne den Anmeldewegen der BundID ihr Vertrauensniveau zu.",
+   "pairs": [
+    [
+     "Online-Ausweis",
+     "hoch"
+    ],
+    [
+     "ELSTER-Zertifikat",
+     "substanziell"
+    ]
+   ],
+   "explanation": "Je sensibler die Leistung, desto höher das nötige Niveau.",
+   "source": {
+    "title": "Bundesagentur für Arbeit: BundID",
+    "url": "https://www.arbeitsagentur.de/bundid"
+   }
+  },
+  {
+   "id": "q38",
+   "type": "single",
+   "area": "Digitale Identität",
+   "level": 2,
+   "prompt": "Auf welcher Technik beruht „Mein Unternehmenskonto“?",
+   "options": [
+    "ELSTER",
+    "De-Mail",
+    "EUDI-Wallet",
+    "Online-Ausweis"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Mitarbeitende melden sich mit einem ELSTER-Organisationszertifikat an.",
+   "source": {
+    "title": "Bundesagentur für Arbeit: Mein Unternehmenskonto",
+    "url": "https://www.arbeitsagentur.de/mein-unternehmenskonto"
+   }
+  },
+  {
+   "id": "q39",
+   "type": "single",
+   "area": "Digitale Identität",
+   "level": 3,
+   "prompt": "Welches Ministerium stellt „Mein Unternehmenskonto“ bereit?",
+   "options": [
+    "Bayerisches Staatsministerium für Digitales",
+    "Bundesministerium der Finanzen",
+    "Innenministerium Nordrhein-Westfalen",
+    "Bundesministerium für Wirtschaft und Energie"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Das Konto ist bundesweit für wirtschaftsbezogene Verwaltungsleistungen nutzbar.",
+   "source": {
+    "title": "Bundesagentur für Arbeit: Mein Unternehmenskonto",
+    "url": "https://www.arbeitsagentur.de/mein-unternehmenskonto"
+   }
+  },
+  {
+   "id": "q40",
+   "type": "number",
+   "area": "Digitale Identität",
+   "level": 2,
+   "prompt": "Ab welchem Alter kann der elektronische Identitätsnachweis des Personalausweises genutzt werden?",
+   "answer": 13,
+   "unit": "Jahre",
+   "tolerance": 0,
+   "explanation": "§ 18 Personalausweisgesetz lässt die Nutzung ab 13 Jahren zu, und zwar nur durch den Ausweisinhaber selbst.",
+   "source": {
+    "title": "§ 18 Personalausweisgesetz",
+    "url": "https://www.gesetze-im-internet.de/pauswg/__18.html"
+   }
+  },
+  {
+   "id": "q41",
+   "type": "multi",
+   "area": "Digitale Identität",
+   "level": 2,
+   "prompt": "Was ist nötig, damit der Online-Ausweis Daten übermittelt?",
+   "options": [
+    "Ein gültiges Berechtigungszertifikat des Diensteanbieters",
+    "Die Eingabe der PIN durch den Inhaber",
+    "Ein Foto des Ausweises",
+    "Eine Freigabe durch das Bürgeramt im Einzelfall"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Übermittelt werden nur Datenkategorien, die im Berechtigungszertifikat stehen.",
+   "source": {
+    "title": "§ 18 Personalausweisgesetz",
+    "url": "https://www.gesetze-im-internet.de/pauswg/__18.html"
+   }
+  },
+  {
+   "id": "q42",
+   "type": "single",
+   "area": "Digitale Identität",
+   "level": 2,
+   "prompt": "Für welchen Tag ist der bundesweite Start der staatlichen EUDI-Wallet „d-you“ vorgesehen (Stand Dezember 2026)?",
+   "options": [
+    "2. Januar 2027",
+    "1. Juli 2026",
+    "1. Januar 2028",
+    "31. Dezember 2030"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Die Umsetzung liegt bei der Bundesagentur für Sprunginnovationen (SPRIND) und ihrer Tochter, die Steuerung beim BMDS.",
+   "source": {
+    "title": "netzpolitik.org: FAQ zur EUDI-Wallet",
+    "url": "https://netzpolitik.org/2026/faq-zur-eudi-wallet-die-wichtigsten-fragen-und-antworten-zur-digitalen-brieftasche/"
+   }
+  },
+  {
+   "id": "q43",
+   "type": "truefalse",
+   "area": "Digitale Identität",
+   "level": 2,
+   "prompt": "Öffentliche Stellen müssen ab dem 2. Januar 2027 die EUDI-Wallet zur Identifizierung akzeptieren.",
+   "answer": true,
+   "explanation": "Digitale Nachweise auszustellen oder anzunehmen, ist dagegen nicht verpflichtend.",
+   "source": {
+    "title": "Zweiter Fortschrittsbericht zur Föderalen Modernisierungsagenda (Oktober 2026)",
+    "url": "https://www.bundesregierung.de/resource/blob/992814/2465962/932c3f790c50d45304c94b6ec38b642b/2026-10-12-foema-mpk-data.pdf?download=1"
+   }
+  },
+  {
+   "id": "q44",
+   "type": "single",
+   "area": "Deutschland-Stack",
+   "level": 1,
+   "prompt": "Was ist die Grundidee des Deutschland-Stacks?",
+   "options": [
+    "Zentrale, wiederverwendbare Basisdienste mit offenen Schnittstellen",
+    "Ein einheitlicher Laptop für alle Beschäftigten im öffentlichen Dienst",
+    "Ein gemeinsames Archiv für Papierakten von Bund und Ländern",
+    "Eine staatliche Suchmaschine als Ersatz für private Anbieter"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Er soll viele Einzelentwicklungen ersetzen und bindet auch KI- und Cloud-Dienste ein.",
+   "source": {
+    "title": "BMDS: Deutschland-Stack (Januar 2026)",
+    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf"
+   }
+  },
+  {
+   "id": "q45",
+   "type": "multi",
+   "area": "Deutschland-Stack",
+   "level": 2,
+   "prompt": "Welche Funktionen zählen zu den Basisdiensten im Zielbild des Deutschland-Stacks?",
+   "options": [
+    "Identität und Vertrauen",
+    "Zahlungsabwicklung",
+    "Postfach und Benachrichtigung",
+    "Datenaustausch",
+    "Personalauswahl",
+    "Vergabe von Fördermitteln"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Basisdienste sind fachneutral. Fachliche Entscheidungen gehören in die Verfahren, die darauf aufsetzen.",
+   "source": {
+    "title": "BMDS: Deutschland-Stack (Januar 2026)",
+    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf"
+   }
+  },
+  {
+   "id": "q46",
+   "type": "single",
+   "area": "Deutschland-Stack",
+   "level": 2,
+   "prompt": "Was bedeutet „API-First“ als Prinzip des Deutschland-Stacks?",
+   "options": [
+    "Die Elemente setzen auf offene, gut dokumentierte Schnittstellen",
+    "Jede Anwendung wird zuerst als Smartphone-App entwickelt",
+    "Künstliche Intelligenz hat Vorrang vor klassischer Software",
+    "Private Anbieter erhalten Vorrang vor eigenen Entwicklungen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "API steht für Application Programming Interface. Offene Schnittstellen machen Bausteine austauschbar.",
+   "source": {
+    "title": "BMDS: Deutschland-Stack (Januar 2026)",
+    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf"
+   }
+  },
+  {
+   "id": "q47",
+   "type": "number",
+   "area": "Nutzung und Akzeptanz",
+   "level": 2,
+   "prompt": "Wie viel Prozent derjenigen, die ihr letztes Anliegen ganz oder teilweise digital erledigten, waren laut eGovernment MONITOR 2026 zufrieden?",
+   "answer": 81,
+   "unit": "%",
+   "tolerance": 2,
+   "explanation": "Bei rein analoger Abwicklung waren es 64 %. Abweichungen bis 2 Punkte zählen als richtig.",
+   "source": {
+    "title": "Kantar: eGovernment MONITOR 2026",
+    "url": "https://www.kantar.com/de/inspiration/d21/egovernment-monitor-2026"
+   }
+  },
+  {
+   "id": "q48",
+   "type": "single",
+   "area": "Nutzung und Akzeptanz",
+   "level": 2,
+   "prompt": "Welcher Anteil sieht laut eGovernment MONITOR 2026 die eigenen Erwartungen an eine moderne digitale Verwaltung erfüllt?",
+   "options": [
+    "15 %",
+    "35 %",
+    "55 %",
+    "75 %"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Der Wert lag in Deutschland schon 2025 bei 15 %, in Österreich damals bei 36 % und in der Schweiz bei 46 %.",
+   "source": {
+    "title": "Kantar: eGovernment MONITOR 2026",
+    "url": "https://www.kantar.com/de/inspiration/d21/egovernment-monitor-2026"
+   }
+  },
+  {
+   "id": "q49",
+   "type": "single",
+   "area": "Nutzung und Akzeptanz",
+   "level": 3,
+   "prompt": "Warum blieben laut eGovernment MONITOR 2026 die meisten Menschen bei ihrem Anliegen offline?",
+   "options": [
+    "Sie kannten das Online-Angebot nicht oder fanden es nicht",
+    "Sie lehnten digitale Angebote des Staates bewusst ab",
+    "Sie hatten zu Hause keinen Zugang zum Internet",
+    "Sie mussten online höhere Gebühren bezahlen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Nur wenige entschieden sich bewusst dagegen. Bekanntheit und Auffindbarkeit sind also ein eigener Hebel.",
+   "source": {
+    "title": "Kantar: eGovernment MONITOR 2026",
+    "url": "https://www.kantar.com/de/inspiration/d21/egovernment-monitor-2026"
+   }
+  },
+  {
+   "id": "q50",
+   "type": "order",
+   "area": "Nutzung und Akzeptanz",
+   "level": 3,
+   "prompt": "Ordne die Länder nach dem Anteil der Menschen mit hohem Vertrauen in den Staat laut eGovernment MONITOR 2025, der höchste Wert zuerst.",
+   "items": [
+    "Schweiz",
+    "Österreich",
+    "Deutschland"
+   ],
+   "explanation": "Die Werte lagen bei 60, 39 und 33 %.",
+   "source": {
+    "title": "Initiative D21: eGovernment MONITOR 2025",
+    "url": "https://initiatived21.de/uploads/03_Studien-Publikationen/eGovernment-MONITOR/2025/eGovMon2025_final.pdf"
+   }
+  }
+ ]
+}

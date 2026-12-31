@@ -16,10 +16,11 @@ Auf jedem anderen Webspace genügt es, den Ordner hochzuladen.
 - iPhone und iPad: Adresse in Safari öffnen, Teilen, „Zum Home-Bildschirm“. Danach die App einmal online starten.
 - Rechner: In Chrome oder Edge über das Installationssymbol in der Adresszeile.
 
-## Neuen Test ergänzen
+## Tests bearbeiten
 
-1. `tests/<id>.json` anlegen. Der Dateiname muss der `id` entsprechen (nur Buchstaben, Ziffern, Bindestrich).
-2. In `tests/index.json` einen Eintrag ergänzen.
+Im Browser unter `editor.html` (Link „Tests bearbeiten“ auf der Startseite). Ansehen und Entwürfe gehen ohne Zugang. Zum Veröffentlichen ist ein Fine-grained Token für dieses Repository mit „Contents: Read and write“ nötig. Er bleibt im Browser und geht nur an api.github.com. Test und Verzeichnis landen in einem gemeinsamen Commit.
+
+Von Hand: `tests/<id>.json` anlegen (Dateiname gleich `id`, nur Buchstaben, Ziffern, Bindestrich) und in `tests/index.json` eintragen.
 
 Der direkte Link lautet `https://<adresse>/#<id>`. Die App lädt die 14 neuesten Tests für die Offline-Nutzung vor.
 
@@ -41,7 +42,7 @@ Die App mischt Fragen und Antworten selbst. Erklärungen dürfen sich deshalb ni
 
 ## Trennung von App und Inhalten
 
-- App: `index.html`, `app.css`, `app.js`, `sw.js`. Enthält keine einzige Frage.
+- App: `index.html`, `app.css`, `app.js`, `sw.js`, dazu der Editor (`editor.html`, `editor.js`) und die Formatregeln (`schema.js`). Enthält keine einzige Frage.
 - Inhalte: `tests/`. Reine Daten nach dem Schema oben.
 - Lernstand: im Browser des jeweiligen Geräts, nie im Repository.
 
@@ -51,8 +52,10 @@ Vor jedem Veröffentlichen neuer Tests: `node tools/pruefen.mjs`
 
 Jede falsch beantwortete oder ausgelassene Frage kommt in die Kartei. Richtig beantwortet, wird sie nach 1, 3, 7 und 21 Tagen erneut vorgelegt und gilt danach als gelernt. Ein Fehler setzt sie auf den Anfang zurück.
 
+Die Übersicht `#fehler` zeigt alle falschen und übersprungenen Fragen, `#fehler/<id>` nur die eines Tests.
+
 ## App ändern
 
-Nach Änderungen an App-Dateien in `sw.js` die Version (`app-v2`) erhöhen, sonst zeigen installierte Geräte weiter den alten Stand. Für neue Tests ist das nicht nötig.
+Nach Änderungen an App-Dateien in `sw.js` die Version (`app-v3`) erhöhen, sonst zeigen installierte Geräte weiter den alten Stand. Für neue Tests ist das nicht nötig.
 
 Schrift: Atkinson Hyperlegible Next, SIL Open Font License (`fonts/OFL.txt`).

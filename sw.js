@@ -1,5 +1,5 @@
 /* Bei Änderungen an der App die Versionsnummer erhöhen. Neue Tests brauchen das nicht. */
-const V = "app-v2", T = "tests";
+const V = "app-v3", T = "tests";
 const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "fonts/atkinson.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("app-") && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));

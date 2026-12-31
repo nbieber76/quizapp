@@ -8,6 +8,30 @@
    "date": "2026-12-30",
    "count": 50,
    "file": "claude-01.json"
+  },
+  {
+   "id": "ki-grundlagen-01",
+   "title": "Grundlagen der künstlichen Intelligenz und LLMs",
+   "topic": "KI-Grundlagen",
+   "date": "2026-12-31",
+   "count": 50,
+   "file": "ki-grundlagen-01.json"
+  },
+  {
+   "id": "egovernment-01",
+   "title": "eGovernment in Deutschland",
+   "topic": "eGovernment",
+   "date": "2026-12-31",
+   "count": 50,
+   "file": "egovernment-01.json"
+  },
+  {
+   "id": "ki-public-sector-01",
+   "title": "Künstliche Intelligenz im Public Sector in Deutschland",
+   "topic": "KI in der Verwaltung",
+   "date": "2026-12-31",
+   "count": 10,
+   "file": "ki-public-sector-01.json"
   }
  ]
 }

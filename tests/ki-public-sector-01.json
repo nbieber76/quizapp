@@ -1,0 +1,217 @@
+{
+ "schema": 1,
+ "id": "ki-public-sector-01",
+ "title": "Künstliche Intelligenz im Public Sector in Deutschland",
+ "topic": "KI in der Verwaltung",
+ "date": "2026-12-31",
+ "language": "de",
+ "asOf": "31.12.2026",
+ "questions": [
+  {
+   "id": "q01",
+   "type": "single",
+   "area": "Regulierung",
+   "level": 1,
+   "prompt": "Welche Behörde ist nach dem KI-MIG grundsätzlich für die Marktüberwachung von KI in Deutschland zuständig?",
+   "options": [
+    "Bundesnetzagentur",
+    "Bundeskartellamt",
+    "Bundesbeauftragte für den Datenschutz",
+    "Bundesverwaltungsamt"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Das Gesetz gilt seit dem 29. Juli 2026. Für einzelne Bereiche sind andere Stellen zuständig, etwa die BaFin für regulierte Finanzdienstleistungen.",
+   "source": {
+    "title": "KI-MIG (Gesetz zur Marktüberwachung und Innovationsförderung von KI)",
+    "url": "https://www.gesetze-im-internet.de/ki-mig/BJNR0DF0B0026.html"
+   }
+  },
+  {
+   "id": "q02",
+   "type": "truefalse",
+   "area": "Regulierung",
+   "level": 2,
+   "prompt": "Nach dem KI-MIG können gegen Behörden und andere öffentliche Stellen Bußgelder verhängt werden.",
+   "answer": false,
+   "explanation": "§ 17 nimmt öffentliche Stellen im Sinne des Bundesdatenschutzgesetzes von Geldbußen aus. Die Pflichten gelten trotzdem.",
+   "source": {
+    "title": "KI-MIG (Gesetz zur Marktüberwachung und Innovationsförderung von KI)",
+    "url": "https://www.gesetze-im-internet.de/ki-mig/BJNR0DF0B0026.html"
+   }
+  },
+  {
+   "id": "q03",
+   "type": "single",
+   "area": "Regulierung",
+   "level": 2,
+   "prompt": "Eine Behörde setzt KI ein, um über den Anspruch auf Sozialleistungen zu entscheiden. Wie ordnet Anhang III der KI-Verordnung das ein?",
+   "options": [
+    "Als Hochrisiko-Bereich",
+    "Als verbotene Praxis",
+    "Als Bereich mit minimalem Risiko",
+    "Als vom Gesetz ausgenommenen Bereich"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Erfasst sind auch Kürzung, Widerruf und Rückforderung solcher Leistungen.",
+   "source": {
+    "title": "KI-Verordnung, Anhang III",
+    "url": "https://artificialintelligenceact.eu/annex/3/"
+   }
+  },
+  {
+   "id": "q04",
+   "type": "single",
+   "area": "Regulierung",
+   "level": 3,
+   "prompt": "Ab wann gelten die Hochrisiko-Pflichten für Systeme nach Anhang III nach der Änderung durch den Digital Omnibus?",
+   "options": [
+    "2. Dezember 2027",
+    "2. August 2026",
+    "2. August 2027",
+    "2. Februar 2029"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Ursprünglich war der 2. August 2026 vorgesehen. Für KI in regulierten Produkten nach Anhang I gilt der 2. August 2028.",
+   "source": {
+    "title": "Orrick: Digital Omnibus zur KI-Verordnung",
+    "url": "https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes"
+   }
+  },
+  {
+   "id": "q05",
+   "type": "single",
+   "area": "Regulierung",
+   "level": 3,
+   "prompt": "Was müssen öffentliche Stellen nach Artikel 27 der KI-Verordnung vor dem ersten Einsatz eines Hochrisiko-Systems grundsätzlich durchführen?",
+   "options": [
+    "Eine Grundrechte-Folgenabschätzung",
+    "Eine europaweite Bürgerbefragung",
+    "Eine Prüfung durch den Bundesrechnungshof",
+    "Eine Genehmigung durch das KI-Büro der EU"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Sie beschreibt unter anderem Betroffene, Risiken und menschliche Aufsicht. Kritische Infrastruktur (Anhang III Nr. 2) ist ausgenommen. Die Pflicht greift mit den verschobenen Hochrisiko-Fristen.",
+   "source": {
+    "title": "KI-Verordnung, Artikel 27",
+    "url": "https://artificialintelligenceact.eu/article/27/"
+   }
+  },
+  {
+   "id": "q06",
+   "type": "match",
+   "area": "Praxis in Bund und Ländern",
+   "level": 2,
+   "prompt": "Ordne die Begriffe zu.",
+   "pairs": [
+    [
+     "KIPITZ",
+     "Zentrale KI-Plattform der Bundesverwaltung"
+    ],
+    [
+     "MaKI",
+     "Verzeichnis von KI-Systemen in der Verwaltung"
+    ],
+    [
+     "F13",
+     "KI-Assistenz aus Baden-Württemberg"
+    ],
+    [
+     "KoKIVO",
+     "Koordinierungs- und Kompetenzzentrum bei der Bundesnetzagentur"
+    ]
+   ],
+   "explanation": "KIPITZ stellt Sprachmodelle bereit, MaKI schafft Transparenz und erleichtert die Nachnutzung.",
+   "source": {
+    "title": "FITKO: Marktplatz der KI-Möglichkeiten",
+    "url": "https://www.fitko.de/fileadmin/fitko/veranstaltungen/die_fitko_stellt_vor/2026_FSV_MaKI_final.pdf"
+   }
+  },
+  {
+   "id": "q07",
+   "type": "single",
+   "area": "Praxis in Bund und Ländern",
+   "level": 2,
+   "prompt": "Wer betreibt die KI-Plattform KIPITZ?",
+   "options": [
+    "ITZBund",
+    "FITKO",
+    "Bundesdruckerei",
+    "Dataport"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Bundesbehörden sollen für KI-Anwendungsfälle vorrangig KIPITZ nutzen. Ausnahmen sind möglich.",
+   "source": {
+    "title": "Bundesregierung: Zentrale KI-Plattform für die Bundesverwaltung",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles/kuenstliche-intelligenz-verwaltung-ki-2463460"
+   }
+  },
+  {
+   "id": "q08",
+   "type": "truefalse",
+   "area": "Praxis in Bund und Ländern",
+   "level": 2,
+   "prompt": "F13 steht seit 2025 als Open-Source-Software auf der Plattform openCode zur Nachnutzung bereit.",
+   "answer": true,
+   "explanation": "Die offene Fassung wurde im Juli 2025 vorgestellt. Sie ist nicht an ein bestimmtes KI-Modell gebunden.",
+   "source": {
+    "title": "Land Baden-Württemberg: F13 wird Open Source",
+    "url": "https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/ki-assistenz-f13-wird-zur-open-source-software"
+   }
+  },
+  {
+   "id": "q09",
+   "type": "multi",
+   "area": "Regeln für Beschäftigte",
+   "level": 2,
+   "prompt": "Was gilt nach den KI-Leitlinien der Bundesverwaltung?",
+   "options": [
+    "Die Verantwortung für Entscheidungen bleibt beim Menschen",
+    "Ungeprüft weitergegebene KI-Inhalte sollen gekennzeichnet werden",
+    "Mit KI erstellte Arbeit gilt als eigene Arbeitsleistung",
+    "KI-Systeme dürfen Ermessensentscheidungen selbst treffen",
+    "Schulungen sind erst nach dem ersten Einsatz nötig"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Die KI ist ein Werkzeug. Schulungen sollen vor der Nutzung stattfinden.",
+   "source": {
+    "title": "Leitlinien für den Einsatz von KI in der Bundesverwaltung",
+    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/CDR_Leitlinien-ki-bundesverwaltung.pdf"
+   }
+  },
+  {
+   "id": "q10",
+   "type": "single",
+   "area": "Regeln für Beschäftigte",
+   "level": 1,
+   "prompt": "Welche Daten dürfen Beschäftigte des Bundes nach den Leitlinien in externe KI-Systeme außerhalb der Bundesverwaltung eingeben?",
+   "options": [
+    "Nur öffentliche Daten",
+    "Alle Daten außer Verschlusssachen",
+    "Personenbezogene Daten mit Kürzeln",
+    "Interne Daten nach mündlicher Freigabe"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Das gilt auch im Zweifel. In freigegebenen Systemen des Bundes können sensible Daten erlaubt sein.",
+   "source": {
+    "title": "Leitlinien für den Einsatz von KI in der Bundesverwaltung",
+    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/CDR_Leitlinien-ki-bundesverwaltung.pdf"
+   }
+  }
+ ]
+}
