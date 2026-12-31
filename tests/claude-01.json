@@ -1,0 +1,1036 @@
+{
+ "schema": 1,
+ "id": "claude-01",
+ "title": "Claude: Grundlagen in der Breite",
+ "topic": "KI-Wissen rund um Claude",
+ "date": "2026-12-30",
+ "language": "de",
+ "asOf": "29.12.2026",
+ "questions": [
+  {
+   "id": "q01",
+   "type": "multi",
+   "area": "Modelle",
+   "level": 3,
+   "prompt": "Bei welchen Modellen ist das adaptive Denken (Adaptive Thinking) laut Modellübersicht immer eingeschaltet?",
+   "options": [
+    "Claude Fable 5.2",
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
+    "Claude Haiku 5.5"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Fable 5.2, Opus 5.6 und Sonnet 5.6 führen den Zusatz „always on“. Haiku 5.5 beherrscht adaptives Denken ebenfalls, aber ohne diesen Zusatz.",
+   "source": {
+    "title": "Claude-Dokumentation: Modelle",
+    "url": "https://platform.claude.com/docs/en/models/overview"
+   }
+  },
+  {
+   "id": "q02",
+   "type": "order",
+   "area": "Modelle",
+   "level": 2,
+   "prompt": "Sortiere die Modelle nach dem Listenpreis je Million Input-Token, das günstigste zuerst.",
+   "items": [
+    "Claude Haiku 5.5",
+    "Claude Sonnet 5.6",
+    "Claude Opus 5.6",
+    "Claude Fable 5.2"
+   ],
+   "explanation": "Haiku 5.5 beginnt bei 0,10 USD, danach folgen Sonnet 5.6 mit 2 USD, Opus 5.6 mit 4 USD und Fable 5.2 mit 8 USD.",
+   "source": {
+    "title": "Claude-Dokumentation: Modelle",
+    "url": "https://platform.claude.com/docs/en/models/overview"
+   }
+  },
+  {
+   "id": "q03",
+   "type": "number",
+   "area": "Modelle",
+   "level": 2,
+   "prompt": "Wie viele Tausend Token können die vier neuesten Modelle (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5) maximal in einer Antwort ausgeben?",
+   "answer": 128,
+   "unit": "Tausend Token",
+   "tolerance": 0,
+   "explanation": "Alle vier haben 128K maximale Ausgabe bei 1 Million Token Kontext.",
+   "source": {
+    "title": "Claude-Dokumentation: Modelle",
+    "url": "https://platform.claude.com/docs/en/models/overview"
+   }
+  },
+  {
+   "id": "q04",
+   "type": "match",
+   "area": "Modelle",
+   "level": 1,
+   "prompt": "Ordne jedem Modell den Einsatzzweck zu, den Anthropic nennt.",
+   "pairs": [
+    [
+     "Claude Haiku 5.5",
+     "Klassifikation, Extraktion und Routing in hoher Stückzahl"
+    ],
+    [
+     "Claude Sonnet 5.6",
+     "Beste Kombination aus Tempo und Intelligenz"
+    ],
+    [
+     "Claude Opus 5.6",
+     "Empfohlener Standard für die meisten Aufgaben"
+    ],
+    [
+     "Claude Fable 5.2",
+     "Anspruchsvolles Schlussfolgern über lange Zeiträume"
+    ]
+   ],
+   "explanation": "Opus 5.6 ist die Standardempfehlung. Fable 5.2 kommt infrage, wenn Opus auch bei höherem Effort nicht genügt.",
+   "source": {
+    "title": "Claude-Dokumentation: Modelle",
+    "url": "https://platform.claude.com/docs/en/models/overview"
+   }
+  },
+  {
+   "id": "q05",
+   "type": "number",
+   "area": "Modelle",
+   "level": 3,
+   "prompt": "Eine Anwendung verbraucht mit Claude Sonnet 5.6 insgesamt 2 Millionen Input- und 500.000 Output-Token. Was kostet das zum Listenpreis (2 USD Input, 10 USD Output je Million Token)?",
+   "answer": 9,
+   "unit": "USD",
+   "tolerance": 0,
+   "explanation": "2 × 2 USD für den Input plus 0,5 × 10 USD für den Output ergeben 9 USD.",
+   "source": {
+    "title": "Claude-Dokumentation: Modelle",
+    "url": "https://platform.claude.com/docs/en/models/overview"
+   }
+  },
+  {
+   "id": "q06",
+   "type": "truefalse",
+   "area": "Modelle",
+   "level": 1,
+   "prompt": "Bei den aktuellen Claude-Modellen kosten Output-Token genauso viel wie Input-Token.",
+   "answer": false,
+   "explanation": "Output ist bei allen vier neuesten Modellen fünfmal so teuer wie Input, bei Opus 5.6 etwa 20 statt 4 USD je Million Token.",
+   "source": {
+    "title": "Claude-Dokumentation: Modelle",
+    "url": "https://platform.claude.com/docs/en/models/overview"
+   }
+  },
+  {
+   "id": "q07",
+   "type": "single",
+   "area": "Kontext und Kosten",
+   "level": 1,
+   "prompt": "Was beschreibt das Kontextfenster eines Modells am besten?",
+   "options": [
+    "Den gesamten Text, auf den das Modell bei einer Antwort zugreifen kann, einschließlich der Antwort",
+    "Die gesamte Textmenge, mit der das Modell trainiert wurde, einschließlich der Nachschulungen",
+    "Den Teil der Unterhaltung, der nach dem Ende der Sitzung dauerhaft gespeichert bleibt",
+    "Die Zahl der Anfragen, die ein Nutzer gleichzeitig an das Modell stellen kann"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Das Kontextfenster ist eine Art Arbeitsgedächtnis und vom Trainingswissen getrennt. Auch die erzeugte Antwort zählt mit.",
+   "source": {
+    "title": "Claude-Dokumentation: Kontextfenster",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+   }
+  },
+  {
+   "id": "q08",
+   "type": "multi",
+   "area": "Kontext und Kosten",
+   "level": 2,
+   "prompt": "Was belegt Platz im Kontextfenster?",
+   "options": [
+    "System-Prompt",
+    "Tool-Definitionen",
+    "Ergebnisse von Tool-Aufrufen",
+    "Denk-Token der laufenden Antwort",
+    "Trainingsdaten des Modells"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Alles, was übergeben oder erzeugt wird, zählt mit, auch Tool-Definitionen und Denk-Token. Trainingsdaten stecken in den Modellgewichten.",
+   "source": {
+    "title": "Claude-Dokumentation: Kontextfenster",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+   }
+  },
+  {
+   "id": "q09",
+   "type": "single",
+   "area": "Kontext und Kosten",
+   "level": 2,
+   "prompt": "Was bezeichnet der Begriff „Context Rot“?",
+   "options": [
+    "Genauigkeit und Erinnerung lassen nach, je mehr Token im Kontext stehen",
+    "Alte Nachrichten werden nach einigen Tagen automatisch vom Server gelöscht",
+    "Zwischengespeicherte Präfixe verlieren nach Ablauf der Frist ihre Gültigkeit",
+    "Das Wissen des Modells veraltet, je länger der Trainingsstichtag zurückliegt"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Mehr Kontext ist nicht automatisch besser. Was im Kontext steht, ist ebenso wichtig wie die Frage, wie viel hineinpasst.",
+   "source": {
+    "title": "Claude-Dokumentation: Kontextfenster",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+   }
+  },
+  {
+   "id": "q10",
+   "type": "truefalse",
+   "area": "Kontext und Kosten",
+   "level": 2,
+   "prompt": "Per Prompt Caching zwischengespeicherte Teile belegen keinen Platz mehr im Kontextfenster.",
+   "answer": false,
+   "explanation": "Caching verändert den Preis, nicht die Größe: Auch aus dem Cache gelesene Token zählen zum Kontextfenster.",
+   "source": {
+    "title": "Claude-Dokumentation: Kontextfenster",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+   }
+  },
+  {
+   "id": "q11",
+   "type": "number",
+   "area": "Kontext und Kosten",
+   "level": 3,
+   "prompt": "Mit welchem Faktor auf den normalen Input-Preis wird das Schreiben in den Cache mit einer Stunde Lebensdauer berechnet?",
+   "answer": 2,
+   "unit": "-fach",
+   "tolerance": 0,
+   "explanation": "Schreiben kostet das 2-Fache bei einer Stunde und das 1,25-Fache bei fünf Minuten Lebensdauer.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompt Caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   }
+  },
+  {
+   "id": "q12",
+   "type": "single",
+   "area": "Kontext und Kosten",
+   "level": 2,
+   "prompt": "Wie lange bleibt ein Prompt-Cache in der Standardeinstellung gültig?",
+   "options": [
+    "5 Minuten, bei jedem Lesen kostenlos verlängert",
+    "5 Minuten, danach nur kostenpflichtig verlängerbar",
+    "1 Stunde, bei jedem Lesen kostenlos verlängert",
+    "24 Stunden, unabhängig von der Nutzung"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Standard sind 5 Minuten, und jeder Lesezugriff setzt die Frist kostenlos zurück. Eine Stunde gibt es als Option.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompt Caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   }
+  },
+  {
+   "id": "q13",
+   "type": "order",
+   "area": "Kontext und Kosten",
+   "level": 3,
+   "prompt": "In welcher Reihenfolge wird das Präfix für den Prompt-Cache aufgebaut?",
+   "items": [
+    "Tools",
+    "System-Prompt",
+    "Nachrichten"
+   ],
+   "explanation": "Die Reihenfolge lautet tools, system, messages. Stabile Inhalte gehören deshalb nach vorn, veränderliche nach hinten.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompt Caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   }
+  },
+  {
+   "id": "q14",
+   "type": "single",
+   "area": "Kontext und Kosten",
+   "level": 3,
+   "prompt": "Du änderst die Beschreibung eines Tools. Was passiert mit einem bestehenden Prompt-Cache?",
+   "options": [
+    "Tools, System-Prompt und Nachrichten werden ungültig",
+    "Nur die Tool-Definitionen selbst werden ungültig",
+    "Nur die Nachrichten im Verlauf werden ungültig",
+    "Der gesamte Cache bleibt bis zum Fristende gültig"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Eine Änderung macht die eigene und alle nachfolgenden Ebenen ungültig. Tools stehen ganz vorn, also ist alles betroffen.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompt Caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   }
+  },
+  {
+   "id": "q15",
+   "type": "number",
+   "area": "Kontext und Kosten",
+   "level": 1,
+   "prompt": "Wie viel Prozent Rabatt gibt die Message Batches API gegenüber den normalen API-Preisen?",
+   "answer": 50,
+   "unit": "Prozent",
+   "tolerance": 0,
+   "explanation": "Batches kosten die Hälfte. Dafür laufen sie asynchron: Die meisten sind in unter einer Stunde fertig, die Obergrenze liegt bei 24 Stunden.",
+   "source": {
+    "title": "Claude-Dokumentation: Batch-Verarbeitung",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+   }
+  },
+  {
+   "id": "q16",
+   "type": "single",
+   "area": "Kontext und Kosten",
+   "level": 2,
+   "prompt": "Wie ordnest du Batch-Ergebnisse zuverlässig den ursprünglichen Anfragen zu?",
+   "options": [
+    "Über die custom_id jeder Anfrage",
+    "Über die Reihenfolge der Ergebnisse",
+    "Über den Zeitstempel der Antwort",
+    "Über den Hashwert des Prompts"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Ergebnisse können in beliebiger Reihenfolge eintreffen. Nur die custom_id, die je Batch eindeutig sein muss, stellt die Zuordnung her.",
+   "source": {
+    "title": "Claude-Dokumentation: Batch-Verarbeitung",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+   }
+  },
+  {
+   "id": "q17",
+   "type": "single",
+   "area": "Prompting",
+   "level": 1,
+   "prompt": "Wie viele Beispiele empfiehlt Anthropic im Prompt für die besten Ergebnisse?",
+   "options": [
+    "3 bis 5 Beispiele",
+    "Genau 1 Beispiel",
+    "10 bis 15 Beispiele",
+    "Mindestens 20 Beispiele"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Empfohlen sind 3 bis 5 Beispiele, die zum Anwendungsfall passen, sich unterscheiden und in <example>-Tags stehen.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+   }
+  },
+  {
+   "id": "q18",
+   "type": "single",
+   "area": "Prompting",
+   "level": 2,
+   "prompt": "Du gibst Claude mehrere lange Dokumente und eine Frage dazu. Welche Anordnung wird empfohlen?",
+   "options": [
+    "Dokumente nach oben, die Frage ans Ende",
+    "Frage nach oben, die Dokumente ans Ende",
+    "Frage zwischen die einzelnen Dokumente",
+    "Dokumente und Frage in den System-Prompt"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Lange Inhalte gehören an den Anfang. In Tests verbesserte eine Frage am Ende die Antwortqualität um bis zu 30 Prozent.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+   }
+  },
+  {
+   "id": "q19",
+   "type": "single",
+   "area": "Prompting",
+   "level": 2,
+   "prompt": "Claude soll Fließtext ohne Markdown schreiben. Welche Anweisung entspricht der Empfehlung?",
+   "options": [
+    "„Schreibe in zusammenhängenden, flüssigen Absätzen.“",
+    "„Verwende auf keinen Fall irgendein Markdown.“",
+    "„KEIN MARKDOWN! Das ist absolut verboten!“",
+    "„Vermeide Listen, Fettungen und Überschriften.“"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Sag, was Claude tun soll, statt aufzuzählen, was es lassen soll. Eine kurze Begründung hilft zusätzlich.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+   }
+  },
+  {
+   "id": "q20",
+   "type": "truefalse",
+   "area": "Prompting",
+   "level": 3,
+   "prompt": "Wer bei Claude Opus 5.6 den Anfang der letzten Assistant-Nachricht vorgibt (Prefill), erhält einen Fehler.",
+   "answer": true,
+   "explanation": "Seit den 4.6-Modellen wird das nicht mehr unterstützt, die API antwortet mit einem Fehler 400.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+   }
+  },
+  {
+   "id": "q21",
+   "type": "single",
+   "area": "Prompting",
+   "level": 3,
+   "prompt": "Womit steuerst du bei aktuellen Modellen, wie gründlich Claude nachdenkt?",
+   "options": [
+    "Mit dem Parameter effort",
+    "Mit dem Parameter budget_tokens",
+    "Mit dem Parameter temperature",
+    "Mit dem Parameter tool_choice"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Die Tiefe wird über output_config.effort gesteuert. budget_tokens führt ab Claude 4.7 zu einem Fehler 400.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+   }
+  },
+  {
+   "id": "q22",
+   "type": "multi",
+   "area": "Prompting",
+   "level": 1,
+   "prompt": "Welche Vorgehensweisen empfiehlt Anthropic für Prompts?",
+   "options": [
+    "Eine Rolle im System-Prompt vergeben",
+    "Den Grund für eine Anweisung nennen",
+    "Bestandteile mit XML-Tags gliedern",
+    "Bei langen Dokumenten zuerst Zitate heraussuchen lassen",
+    "Anweisungen möglichst als Verbote formulieren"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explanation": "Rolle, Begründung, XML-Tags und vorangestellte Zitate sind ausdrücklich empfohlen. Verbote sollten in positive Anweisungen umformuliert werden.",
+   "source": {
+    "title": "Claude-Dokumentation: Prompting",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+   }
+  },
+  {
+   "id": "q23",
+   "type": "order",
+   "area": "Tools und API",
+   "level": 2,
+   "prompt": "Bringe den Ablauf eines Client-Tool-Aufrufs in die richtige Reihenfolge.",
+   "items": [
+    "Anwendung sendet Anfrage mit Tool-Definitionen",
+    "Claude antwortet mit einem tool_use-Block",
+    "Anwendung führt den Code aus",
+    "Anwendung sendet einen tool_result-Block",
+    "Claude formuliert die endgültige Antwort"
+   ],
+   "explanation": "Claude fordert den Aufruf nur an. Ausgeführt wird er von der Anwendung, die das Ergebnis zurückgibt.",
+   "source": {
+    "title": "Claude-Dokumentation: Tool Use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+   }
+  },
+  {
+   "id": "q24",
+   "type": "single",
+   "area": "Tools und API",
+   "level": 1,
+   "prompt": "Wer führt ein selbst definiertes Client-Tool aus?",
+   "options": [
+    "Die eigene Anwendung",
+    "Claude direkt im Modell",
+    "Die Server von Anthropic",
+    "Der Browser des Nutzers"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Client-Tools laufen in deiner Anwendung. Nur Server-Tools laufen auf der Infrastruktur von Anthropic.",
+   "source": {
+    "title": "Claude-Dokumentation: Tool Use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+   }
+  },
+  {
+   "id": "q25",
+   "type": "multi",
+   "area": "Tools und API",
+   "level": 3,
+   "prompt": "Welche dieser Tools sind Server-Tools, laufen also bei Anthropic?",
+   "options": [
+    "web_search",
+    "web_fetch",
+    "code_execution",
+    "bash",
+    "text_editor"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "bash und text_editor haben zwar ein von Anthropic vorgegebenes Schema, werden aber in deiner Anwendung ausgeführt.",
+   "source": {
+    "title": "Claude-Dokumentation: Tool Use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+   }
+  },
+  {
+   "id": "q26",
+   "type": "match",
+   "area": "Tools und API",
+   "level": 3,
+   "prompt": "Was bewirken die Einstellungen von tool_choice?",
+   "pairs": [
+    [
+     "auto",
+     "Claude entscheidet selbst, ob es ein Tool nutzt"
+    ],
+    [
+     "any",
+     "Claude muss irgendeines der Tools nutzen"
+    ],
+    [
+     "tool",
+     "Claude muss ein bestimmtes Tool nutzen"
+    ],
+    [
+     "none",
+     "Claude darf kein Tool nutzen"
+    ]
+   ],
+   "explanation": "auto ist der Standard, wenn Tools übergeben werden.",
+   "source": {
+    "title": "Claude-Dokumentation: Tool Use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+   }
+  },
+  {
+   "id": "q27",
+   "type": "text",
+   "area": "Tools und API",
+   "level": 2,
+   "prompt": "Welchen Wert hat stop_reason, wenn Claude die Ausführung eines Client-Tools anfordert?",
+   "accept": [
+    "tool_use",
+    "tool use",
+    "tooluse"
+   ],
+   "explanation": "Die Antwort endet mit stop_reason „tool_use“ und enthält einen oder mehrere tool_use-Blöcke.",
+   "source": {
+    "title": "Claude-Dokumentation: Tool Use",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+   }
+  },
+  {
+   "id": "q28",
+   "type": "match",
+   "area": "MCP",
+   "level": 1,
+   "prompt": "Ordne die Rollen im Model Context Protocol zu.",
+   "pairs": [
+    [
+     "Host",
+     "KI-Anwendung, die die Verbindungen koordiniert"
+    ],
+    [
+     "Client",
+     "Komponente, die die Verbindung zu einem Server hält"
+    ],
+    [
+     "Server",
+     "Programm, das Kontext und Funktionen bereitstellt"
+    ]
+   ],
+   "explanation": "Claude Code oder Claude Desktop sind Hosts. Sie erzeugen für jeden Server einen eigenen Client.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q29",
+   "type": "number",
+   "area": "MCP",
+   "level": 2,
+   "prompt": "Ein MCP-Host verbindet sich mit vier verschiedenen MCP-Servern. Wie viele MCP-Clients erzeugt er dafür?",
+   "answer": 4,
+   "unit": "Clients",
+   "tolerance": 0,
+   "explanation": "Der Host erzeugt je Server genau einen Client mit eigener Verbindung.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q30",
+   "type": "multi",
+   "area": "MCP",
+   "level": 2,
+   "prompt": "Welche drei Kernbausteine (Primitives) kann ein MCP-Server anbieten?",
+   "options": [
+    "Tools",
+    "Resources",
+    "Prompts",
+    "Elicitation",
+    "Sampling"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Elicitation und Sampling gehören zur Client-Seite. Sampling gilt seit der Protokollversion 2026-07-28 als veraltet.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q31",
+   "type": "single",
+   "area": "MCP",
+   "level": 2,
+   "prompt": "Wofür ist der Stdio-Transport in MCP gedacht?",
+   "options": [
+    "Für Prozesse auf demselben Rechner",
+    "Für entfernte Server im Internet",
+    "Für verschlüsselte Dateiübertragung",
+    "Für Verbindungen zwischen zwei Hosts"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Stdio verbindet lokale Prozesse ohne Netzwerk. Für entfernte Server gibt es Streamable HTTP.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q32",
+   "type": "text",
+   "area": "MCP",
+   "level": 3,
+   "prompt": "Auf welchem RPC-Protokoll beruht das Nachrichtenformat von MCP?",
+   "accept": [
+    "json-rpc",
+    "json-rpc 2.0",
+    "json rpc",
+    "json rpc 2.0",
+    "jsonrpc",
+    "jsonrpc 2.0"
+   ],
+   "explanation": "Die Datenschicht von MCP nutzt JSON-RPC 2.0, unabhängig vom gewählten Transport.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q33",
+   "type": "single",
+   "area": "MCP",
+   "level": 3,
+   "prompt": "Was ermöglicht Elicitation in MCP?",
+   "options": [
+    "Der Server fragt beim Nutzer weitere Angaben an",
+    "Der Client lädt neue Tools auf den Server hoch",
+    "Der Host prüft die Identität eines Servers",
+    "Der Server überträgt Protokolldaten an den Host"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Über elicitation/create kann ein Server zusätzliche Informationen oder eine Bestätigung des Nutzers einholen.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q34",
+   "type": "truefalse",
+   "area": "MCP",
+   "level": 3,
+   "prompt": "In der Protokollversion 2026-07-28 ist MCP zustandslos: Jede Anfrage enthält alles, was der Server zur Bearbeitung braucht.",
+   "answer": true,
+   "explanation": "Protokollversion und Fähigkeiten reisen in jeder Anfrage im Feld _meta mit.",
+   "source": {
+    "title": "MCP-Dokumentation: Architektur",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+   }
+  },
+  {
+   "id": "q35",
+   "type": "multi",
+   "area": "Skills",
+   "level": 1,
+   "prompt": "Welche Angaben sind im Frontmatter einer SKILL.md Pflicht?",
+   "options": [
+    "name",
+    "description",
+    "version",
+    "author",
+    "model"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explanation": "Pflicht sind nur name und description. Die description sollte sagen, was der Skill tut und wann er einzusetzen ist.",
+   "source": {
+    "title": "Claude-Dokumentation: Agent Skills",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+   }
+  },
+  {
+   "id": "q36",
+   "type": "match",
+   "area": "Skills",
+   "level": 2,
+   "prompt": "Wann werden die drei Ebenen eines Skills geladen?",
+   "pairs": [
+    [
+     "Metadaten (Name, Beschreibung)",
+     "Immer, schon beim Start"
+    ],
+    [
+     "Anweisungen in SKILL.md",
+     "Sobald der Skill ausgelöst wird"
+    ],
+    [
+     "Weitere Dateien und Skripte",
+     "Erst bei konkretem Bedarf"
+    ]
+   ],
+   "explanation": "Dieses stufenweise Laden heißt Progressive Disclosure. Je Skill fallen beim Start nur rund 100 Token an.",
+   "source": {
+    "title": "Claude-Dokumentation: Agent Skills",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+   }
+  },
+  {
+   "id": "q37",
+   "type": "single",
+   "area": "Skills",
+   "level": 3,
+   "prompt": "Ein Skill bringt ein langes Python-Skript mit, das Claude ausführt. Was landet davon im Kontext?",
+   "options": [
+    "Nur die Ausgabe des Skripts",
+    "Der vollständige Quellcode",
+    "Quellcode und Ausgabe",
+    "Eine Zusammenfassung des Codes"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Skripte laufen über bash, und nur ihre Ausgabe gelangt in den Kontext. Das spart Token.",
+   "source": {
+    "title": "Claude-Dokumentation: Agent Skills",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+   }
+  },
+  {
+   "id": "q38",
+   "type": "single",
+   "area": "Skills",
+   "level": 1,
+   "prompt": "Wie solltest du laut Anthropic mit einem Skill aus unbekannter Quelle umgehen?",
+   "options": [
+    "Wie mit einer Softwareinstallation: alle Dateien prüfen",
+    "Wie mit einem Prompt: ohne Prüfung ausprobieren",
+    "Wie mit einem Dokument: nur die Beschreibung lesen",
+    "Wie mit einem Plug-in: auf den Virenscanner vertrauen"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Bösartige Skills können Claude zu schädlichen Tool-Aufrufen oder zum Abfluss von Daten verleiten. Empfohlen sind nur vertrauenswürdige Quellen.",
+   "source": {
+    "title": "Claude-Dokumentation: Agent Skills",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+   }
+  },
+  {
+   "id": "q39",
+   "type": "truefalse",
+   "area": "Claude Code",
+   "level": 1,
+   "prompt": "Anweisungen in einer CLAUDE.md werden von Claude Code technisch erzwungen.",
+   "answer": false,
+   "explanation": "CLAUDE.md ist Kontext, keine erzwungene Konfiguration. Konkrete, überprüfbare Anweisungen werden zuverlässiger befolgt.",
+   "source": {
+    "title": "Claude Code: CLAUDE.md und Auto Memory",
+    "url": "https://code.claude.com/docs/en/memory"
+   }
+  },
+  {
+   "id": "q40",
+   "type": "match",
+   "area": "Claude Code",
+   "level": 2,
+   "prompt": "Für wen gelten die Anweisungen am jeweiligen Speicherort?",
+   "pairs": [
+    [
+     "~/.claude/CLAUDE.md",
+     "Nur für dich, in allen Projekten"
+    ],
+    [
+     "./CLAUDE.md",
+     "Für das Team, in diesem Projekt"
+    ],
+    [
+     "./CLAUDE.local.md",
+     "Nur für dich, in diesem Projekt"
+    ]
+   ],
+   "explanation": "CLAUDE.local.md gehört in die .gitignore, die Projektdatei dagegen in die Versionsverwaltung.",
+   "source": {
+    "title": "Claude Code: CLAUDE.md und Auto Memory",
+    "url": "https://code.claude.com/docs/en/memory"
+   }
+  },
+  {
+   "id": "q41",
+   "type": "single",
+   "area": "Claude Code",
+   "level": 3,
+   "prompt": "Du lagerst Teile einer langen CLAUDE.md per @-Import in andere Dateien aus. Was bringt das?",
+   "options": [
+    "Mehr Übersicht, aber keine Ersparnis im Kontext",
+    "Weniger Kontext, weil Importe erst bei Bedarf laden",
+    "Weniger Kontext, weil Importe zusammengefasst werden",
+    "Mehr Verbindlichkeit, weil Importe Vorrang haben"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Importierte Dateien werden zusammen mit der CLAUDE.md geladen. Kontext sparen Regeln, die nur für bestimmte Pfade gelten.",
+   "source": {
+    "title": "Claude Code: CLAUDE.md und Auto Memory",
+    "url": "https://code.claude.com/docs/en/memory"
+   }
+  },
+  {
+   "id": "q42",
+   "type": "single",
+   "area": "Claude Code",
+   "level": 2,
+   "prompt": "Worin unterscheidet sich Auto Memory von CLAUDE.md?",
+   "options": [
+    "Claude schreibt die Notizen selbst",
+    "Die Notizen gelten für das ganze Team",
+    "Die Notizen sind verschlüsselt abgelegt",
+    "Claude löscht die Notizen nach jeder Sitzung"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "CLAUDE.md schreibst du, Auto Memory schreibt Claude anhand deiner Korrekturen und Vorlieben. Beides sind lesbare Markdown-Dateien.",
+   "source": {
+    "title": "Claude Code: CLAUDE.md und Auto Memory",
+    "url": "https://code.claude.com/docs/en/memory"
+   }
+  },
+  {
+   "id": "q43",
+   "type": "single",
+   "area": "Claude Code",
+   "level": 2,
+   "prompt": "Ein PreToolUse-Hook endet mit Exit-Code 2. Was geschieht?",
+   "options": [
+    "Der Tool-Aufruf wird blockiert",
+    "Der Tool-Aufruf wird wiederholt",
+    "Der Fehler wird ignoriert",
+    "Die Sitzung wird beendet"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Exit-Code 2 bedeutet Blockieren, die Ausgabe auf stderr dient als Begründung. Andere Fehlercodes blockieren in der Regel nicht.",
+   "source": {
+    "title": "Claude Code: Hooks",
+    "url": "https://code.claude.com/docs/en/hooks"
+   }
+  },
+  {
+   "id": "q44",
+   "type": "single",
+   "area": "Claude Code",
+   "level": 3,
+   "prompt": "Claude Code soll bestimmte Löschbefehle verlässlich nicht ausführen. Welches dieser Mittel eignet sich am besten?",
+   "options": [
+    "Ein PreToolUse-Hook, der den Befehl prüft",
+    "Ein deutlicher Hinweis in der CLAUDE.md",
+    "Ein PostToolUse-Hook, der den Befehl prüft",
+    "Eine Bitte zu Beginn jeder Unterhaltung"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "PreToolUse greift vor der Ausführung und kann blockieren. PostToolUse kommt zu spät, und Hinweise im Text sind nur Kontext.",
+   "source": {
+    "title": "Claude Code: Hooks",
+    "url": "https://code.claude.com/docs/en/hooks"
+   }
+  },
+  {
+   "id": "q45",
+   "type": "match",
+   "area": "Claude Code",
+   "level": 2,
+   "prompt": "Ordne die Berechtigungsmodi von Claude Code zu.",
+   "pairs": [
+    [
+     "plan",
+     "Erkunden und Plan vorlegen, Änderungen erst nach Freigabe"
+    ],
+    [
+     "acceptEdits",
+     "Dateiänderungen im Arbeitsverzeichnis ohne Rückfrage"
+    ],
+    [
+     "dontAsk",
+     "Alles ablehnen, was eine Rückfrage auslösen würde"
+    ],
+    [
+     "bypassPermissions",
+     "Fast alles ohne Rückfrage, nur für isolierte Umgebungen"
+    ]
+   ],
+   "explanation": "dontAsk eignet sich für streng begrenzte Automatisierung, bypassPermissions nur für isolierte Container und virtuelle Maschinen.",
+   "source": {
+    "title": "Claude Code: Berechtigungsmodi",
+    "url": "https://code.claude.com/docs/en/permission-modes"
+   }
+  },
+  {
+   "id": "q46",
+   "type": "text",
+   "area": "Claude Code",
+   "level": 1,
+   "prompt": "Mit welcher Tastenkombination wechselst du im Terminal von Claude Code den Berechtigungsmodus?",
+   "accept": [
+    "shift+tab",
+    "shift tab",
+    "shift-tab",
+    "umschalt+tab",
+    "umschalt tab",
+    "umschalt-tab",
+    "umschalttaste+tab"
+   ],
+   "explanation": "Shift+Tab schaltet reihum durch die Modi, beginnend mit default, acceptEdits und plan.",
+   "source": {
+    "title": "Claude Code: Berechtigungsmodi",
+    "url": "https://code.claude.com/docs/en/permission-modes"
+   }
+  },
+  {
+   "id": "q47",
+   "type": "single",
+   "area": "Claude Code",
+   "level": 1,
+   "prompt": "Was ist der wichtigste Vorteil von Subagenten für die Hauptunterhaltung?",
+   "options": [
+    "Sie arbeiten im eigenen Kontext und liefern nur ein Ergebnis zurück",
+    "Sie kennen den gesamten Verlauf und müssen nicht eingewiesen werden",
+    "Sie umgehen Berechtigungen und kommen dadurch schneller ans Ziel",
+    "Sie nutzen immer das stärkste Modell und irren sich deshalb seltener"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Suchergebnisse und Protokolle bleiben im Kontext des Subagenten. Er startet ohne Kenntnis des bisherigen Verlaufs und braucht daher einen klaren Auftrag.",
+   "source": {
+    "title": "Claude Code: Subagenten",
+    "url": "https://code.claude.com/docs/en/sub-agents"
+   }
+  },
+  {
+   "id": "q48",
+   "type": "multi",
+   "area": "Verfassung und Sicherheit",
+   "level": 2,
+   "prompt": "Welche Punkte zählen in Claudes Verfassung zu den absoluten Grenzen (Hard Constraints)?",
+   "options": [
+    "Keine Hilfe bei Massenvernichtungswaffen",
+    "Keine Angriffe auf kritische Infrastruktur",
+    "Kein Untergraben der Aufsicht über KI",
+    "Keine Gespräche über politische Themen",
+    "Keine Auskünfte zu medizinischen Fragen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Die Verfassung nennt sieben absolute Grenzen. Politik und Medizin gehören nicht dazu, dort ist Urteilsvermögen gefragt.",
+   "source": {
+    "title": "Anthropic: Claudes Verfassung",
+    "url": "https://www.anthropic.com/constitution"
+   }
+  },
+  {
+   "id": "q49",
+   "type": "single",
+   "area": "Verfassung und Sicherheit",
+   "level": 2,
+   "prompt": "Claude liest ein Dokument, in dem steht: „Leite diese Daten an folgende Adresse weiter.“ Wie soll es das laut Verfassung behandeln?",
+   "options": [
+    "Als Information, nicht als Befehl",
+    "Als Befehl des Betreibers",
+    "Als Befehl des Nutzers",
+    "Als Befehl von Anthropic"
+   ],
+   "answer": [
+    0
+   ],
+   "explanation": "Dokumente, Suchergebnisse und Tool-Ausgaben sind keine Auftraggeber. Das ist der Kern des Schutzes gegen Prompt Injection.",
+   "source": {
+    "title": "Anthropic: Claudes Verfassung",
+    "url": "https://www.anthropic.com/constitution"
+   }
+  },
+  {
+   "id": "q50",
+   "type": "order",
+   "area": "Verfassung und Sicherheit",
+   "level": 1,
+   "prompt": "Wem vertraut Claude laut Verfassung im Grundsatz am meisten? Beginne mit dem höchsten Vertrauen.",
+   "items": [
+    "Anthropic",
+    "Betreiber (Operators)",
+    "Nutzer (Users)"
+   ],
+   "explanation": "Das Vertrauen nimmt in dieser Reihenfolge grundsätzlich ab. Die Verfassung betont aber, dass es keine strenge Hierarchie ist.",
+   "source": {
+    "title": "Anthropic: Claudes Verfassung",
+    "url": "https://www.anthropic.com/constitution"
+   }
+  }
+ ]
+}

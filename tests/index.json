@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "tests": [
+  {
+   "id": "claude-01",
+   "title": "Claude: Grundlagen in der Breite",
+   "topic": "KI-Wissen rund um Claude",
+   "date": "2026-12-30",
+   "count": 50,
+   "file": "claude-01.json"
+  }
+ ]
+}
